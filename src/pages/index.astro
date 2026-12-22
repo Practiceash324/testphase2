@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HomeSection from '../components/public/HomeSection.astro';
+import { homeSections, visibleSections } from '../config/sections';
+import { site } from '../content/site';
+---
+<BaseLayout title={site.name} description={site.summary}>
+  {visibleSections(homeSections).map((settings) => <HomeSection settings={settings} />)}
+</BaseLayout>

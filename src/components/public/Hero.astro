@@ -1,0 +1,15 @@
+---
+import { site } from '../../content/site';
+const path = [['Ad click','Visitor arrives with campaign data'],['Tag','Browser records the action'],['Server','Event is checked and matched'],['Report','You see what worked']];
+---
+<section class="wrap grid gap-10 py-section lg:grid-cols-[3fr_2fr] lg:items-center">
+  <div>
+    <h1 class="font-display text-display font-bold leading-tight">Run better ads by measuring them properly</h1>
+    <p class="mt-5 text-lg text-muted max-w-xl">{site.name}: {site.summary}</p>
+    <div class="mt-8 flex flex-wrap gap-3"><a class="btn" href="/contact/">Discuss your project</a><a class="btn-outline" href="/training/">See training</a></div>
+  </div>
+  <figure class="rounded-card border border-line p-6">
+    <figcaption class="font-display font-bold">How a conversion gets measured</figcaption>
+    <ol class="signal mt-5">{path.map(([t, d]) => <li><strong>{t}</strong><span class="block text-muted">{d}</span></li>)}</ol>
+  </figure>
+</section>

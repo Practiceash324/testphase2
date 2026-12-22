@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+/* Neutral placeholders. Visual identity is NOT approved yet. */
+@theme {
+  --color-surface: #ffffff;
+  --color-text: #14213d;
+  --color-muted: #4a5568;
+  --color-line: #d5dbe7;
+  --color-accent: #1f4fd1;
+  --color-on-accent: #ffffff;
+  --color-tint: #f0f3fa;
+  --font-body: "Source Sans 3 Variable", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --text-display: clamp(2.25rem, 6vw, 4rem);
+  --spacing: 0.25rem;
+  --spacing-section: 4rem;
+  --radius-card: 0.5rem;
+  --shadow-card: 0 1px 3px rgb(0 0 0 / 0.12);
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root { --duration-fast: 150ms; --duration-base: 250ms; --border-width: 1px; }
+
+body { background: var(--color-surface); color: var(--color-text); font-family: var(--font-body); }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-fast: 0ms; --duration-base: 0ms; }
+  * { animation: none !important; scroll-behavior: auto !important; }
+}
+
+/* Provisional palettes, switchable on /preview/ */
+:root:has(#t-forest:checked) { --color-text: #132a22; --color-accent: #17634a; --color-tint: #eef5f1; }
+:root:has(#t-plum:checked) { --color-text: #2a1830; --color-accent: #7a2e74; --color-tint: #f7f0f6; }
+@utility wrap { max-width: 72rem; margin-inline: auto; padding-inline: 1.25rem; }
+@utility link { text-underline-offset: 4px; &:hover { text-decoration: underline; } &[aria-current] { font-weight: 700; } }
+@utility btn { display: inline-block; padding: 0.75rem 1.25rem; border-radius: var(--radius-card); background: var(--color-accent); color: var(--color-on-accent); font-weight: 700; transition: filter var(--duration-fast); &:hover { filter: brightness(1.15); } }
+@utility btn-outline { display: inline-block; padding: 0.75rem 1.25rem; border-radius: var(--radius-card); border: 1px solid var(--color-accent); color: var(--color-accent); font-weight: 700; &:hover { background: var(--color-tint); } }
+.signal li { position: relative; padding: 0 0 1.25rem 1.75rem; border-left: 2px solid var(--color-line); }
+.signal li::before { content: ""; position: absolute; left: -7px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--color-accent); animation: arrive 0.4s var(--ease-standard) both; }
+.signal li:nth-child(2)::before { animation-delay: 0.3s; }
+.signal li:nth-child(3)::before { animation-delay: 0.6s; }
+.signal li:nth-child(4)::before { animation-delay: 0.9s; }
+.signal li:last-child { border-color: transparent; padding-bottom: 0; }
+@keyframes arrive { from { transform: scale(0); } }

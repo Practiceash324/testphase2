@@ -1,0 +1,10 @@
+---
+interface Props { variant?: 'default'|'tinted' }
+---
+<section class:list={['py-section', Astro.props.variant === 'tinted' && 'bg-tint']}>
+  <div class="wrap">
+    <h2 class="font-display text-3xl font-bold">About Ashish</h2>
+    <p class="mt-4 max-w-2xl text-lg">4+ years of professional experience at NDMIT and 5,000+ learners trained online and offline, with practical work in performance marketing, consulting and measurement.</p>
+    <p class="mt-4"><a class="link underline" href="/about/">More about Ashish</a></p>
+  </div>
+</section>

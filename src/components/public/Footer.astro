@@ -1,0 +1,9 @@
+---
+import { footerNav, site } from '../../content/site';
+---
+<footer class="border-t border-line">
+  <div class="wrap py-8 text-muted">
+    <nav aria-label="Footer" class="flex flex-wrap gap-4">{footerNav.map(([l, h]) => <a class="link" href={h}>{l}</a>)}</nav>
+    <p class="mt-4">© {new Date().getFullYear()} {site.name}</p>
+  </div>
+</footer>

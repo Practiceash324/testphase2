@@ -1,0 +1,17 @@
+---
+import { nav, site } from '../../content/site';
+const here = Astro.url.pathname;
+---
+<a href="#main" class="sr-only focus:not-sr-only focus:block p-3">Skip to content</a>
+<header class="border-b border-line">
+  <div class="wrap flex flex-wrap items-center justify-between gap-3 py-4">
+    <a href="/" class="font-display text-xl font-bold">{site.name}</a>
+    <nav aria-label="Main" class="hidden lg:flex gap-5">
+      {nav.map(([label, href]) => <a class="link" href={href} aria-current={here.startsWith(href) ? 'page' : undefined}>{label}</a>)}
+    </nav>
+    <details class="lg:hidden">
+      <summary class="cursor-pointer py-2">Menu</summary>
+      <nav aria-label="Mobile" class="grid gap-3 py-3">{nav.map(([label, href]) => <a class="link" href={href}>{label}</a>)}</nav>
+    </details>
+  </div>
+</header>
