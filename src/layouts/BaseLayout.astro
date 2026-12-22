@@ -1,29 +1,82 @@
 ---
-import '@fontsource-variable/bricolage-grotesque';
-import '@fontsource-variable/source-sans-3';
-import '../styles/global.css';
-import Header from '../components/public/Header.astro';
-import Footer from '../components/public/Footer.astro';
-import { indexable } from '../config/sections';
-import { site } from '../content/site';
-interface Props { title: string; description: string; noindex?: boolean }
-const { title, description, noindex = false } = Astro.props;
-const full = title === site.name ? title : `${title} | ${site.name}`;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+import { SITE_CONFIG } from '@config/site';
+import { DEFAULT_THEME_PRESET, DESIGN_OPTIONS } from '../data/design-options';
+import '@styles/global.css';
+import ConsentAndTracking from '@components/shared/ConsentAndTracking.astro';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  structuredData?: Record<string, unknown>;
+}
+
+const {
+  title = SITE_CONFIG.platformTitle,
+  description = SITE_CONFIG.defaultDescription,
+  canonicalPath = Astro.url.pathname,
+  noindex = false,
+  structuredData,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, Astro.site ?? SITE_CONFIG.siteUrl).toString();
+const fullTitle = title.includes(SITE_CONFIG.brandName)
+  ? title
+  : `${title} — ${SITE_CONFIG.brandName}`;
+const fontsPayload = JSON.stringify(
+  Object.fromEntries(DESIGN_OPTIONS.map((opt) => [opt.id, opt.googleFontsHref])),
+);
+const defaultOption = DESIGN_OPTIONS.find((opt) => opt.id === DEFAULT_THEME_PRESET) ?? DESIGN_OPTIONS[0];
 ---
+
 <!doctype html>
-<html lang="en">
+<html lang={SITE_CONFIG.defaultLocale} data-theme-preset={DEFAULT_THEME_PRESET}>
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {(noindex || !indexable) && <meta name="robots" content="noindex" />}
-    <title>{full}</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link id="provisional-theme-fonts" rel="stylesheet" href={defaultOption.googleFontsHref} />
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    <meta property="og:title" content={full} />
+    <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={SITE_CONFIG.brandName} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {structuredData && (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    )}
+    <script is:inline define:vars={{ fontsPayload, defaultPreset: DEFAULT_THEME_PRESET }}>
+      (function () {
+        try {
+          var allowed = JSON.parse(fontsPayload);
+          var saved = localStorage.getItem('am_provisional_theme');
+          var active = saved && allowed[saved] ? saved : defaultPreset;
+          document.documentElement.setAttribute('data-theme-preset', active);
+          var linkEl = document.getElementById('provisional-theme-fonts');
+          if (linkEl && linkEl.getAttribute('href') !== allowed[active]) {
+            linkEl.setAttribute('href', allowed[active]);
+          }
+        } catch (_err) {
+          /* Ignore storage errors in restricted contexts */
+        }
+      })();
+    </script>
   </head>
-  <body><Header /><main id="main"><slot /></main><Footer /></body>
+  <body>
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-[var(--radius-md)] focus:bg-[var(--color-accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--color-accent-contrast)]"
+    >
+      Skip to content
+    </a>
+    <slot />
+    <ConsentAndTracking />
+  </body>
 </html>

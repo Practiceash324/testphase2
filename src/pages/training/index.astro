@@ -1,0 +1,21 @@
+---
+import PublicLayout from '@layouts/PublicLayout.astro';
+import PageHeader from '@components/shared/PageHeader.astro';
+import Training from '@components/public/Training.astro';
+import CTA from '@components/public/CTA.astro';
+import { CTA_SECTION, TRAINING_SECTION } from '../../data/public-content';
+---
+
+<PublicLayout
+  title="Training"
+  description="Practical digital marketing, performance marketing, and tracking training informed by 4+ years at NDMIT and 5,000+ learners."
+>
+  <PageHeader
+    kicker="Training"
+    title="Practical digital marketing training built on real execution."
+    description="Informed by 4+ years of teaching at NDMIT and 5,000+ learners trained online and offline across core and specialized disciplines."
+  />
+
+  <Training section={TRAINING_SECTION} />
+  <CTA section={CTA_SECTION} />
+</PublicLayout>

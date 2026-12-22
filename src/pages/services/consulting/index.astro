@@ -1,0 +1,48 @@
+---
+import PublicLayout from '@layouts/PublicLayout.astro';
+import PageHeader from '@components/shared/PageHeader.astro';
+import CTA from '@components/public/CTA.astro';
+import { CTA_SECTION } from '../../../data/public-content';
+---
+
+<PublicLayout
+  title="Digital Marketing Consulting"
+  description="Advisory sessions for founders, institutes, and teams across performance marketing, SEO, websites, tracking, and reporting."
+>
+  <PageHeader
+    kicker="Services · Consulting"
+    title="Clarity on channel mix, websites, measurement, and priorities."
+    description="Direct strategic consulting tailored to businesses, institutes, and teams who want practical recommendations rather than slide decks."
+  />
+
+  <section class="border-b border-[var(--color-border)] bg-[var(--color-bg)] py-16">
+    <div class="container-page grid gap-6 md:grid-cols-3">
+      <div class="surface-card p-6">
+        <p class="font-mono text-xs text-[var(--color-text-subtle)] tabular-nums">01.</p>
+        <h2 class="mt-2 text-lg font-semibold text-[var(--color-text)]">Diagnostic Review</h2>
+        <p class="mt-2 text-sm text-[var(--color-text-muted)]">
+          Structured walkthrough of current paid campaigns, Search Console,
+          GA4, GTM, landing pages, and lead-capture flows.
+        </p>
+      </div>
+      <div class="surface-card p-6">
+        <p class="font-mono text-xs text-[var(--color-text-subtle)] tabular-nums">02.</p>
+        <h2 class="mt-2 text-lg font-semibold text-[var(--color-text)]">Prioritized Roadmap</h2>
+        <p class="mt-2 text-sm text-[var(--color-text-muted)]">
+          Practical sequence of fixes—what to repair first, what to test next,
+          and what to stop spending budget on immediately.
+        </p>
+      </div>
+      <div class="surface-card p-6">
+        <p class="font-mono text-xs text-[var(--color-text-subtle)] tabular-nums">03.</p>
+        <h2 class="mt-2 text-lg font-semibold text-[var(--color-text)]">Team Enablement</h2>
+        <p class="mt-2 text-sm text-[var(--color-text-muted)]">
+          Live Q&amp;A and clear checklists your internal team or agency can
+          execute and maintain independently.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CTA section={CTA_SECTION} />
+</PublicLayout>

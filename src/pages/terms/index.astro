@@ -1,0 +1,38 @@
+---
+import PublicLayout from '@layouts/PublicLayout.astro';
+import PageHeader from '@components/shared/PageHeader.astro';
+import PlaceholderNotice from '@components/shared/PlaceholderNotice.astro';
+import { LEGAL_PLACEHOLDER_NOTICE } from '../../data/public-content';
+---
+
+<PublicLayout
+  title="Terms of Use"
+  description="Provisional terms governing the use of content, resources, training enquiries, and tools on the Ashish Mishra platform."
+>
+  <PageHeader
+    kicker="Legal · Terms"
+    title="Terms of Use"
+    description="Provisional terms covering website content, educational materials, and consulting enquiries."
+  />
+
+  <section class="bg-[var(--color-bg)] py-14">
+    <div class="container-page max-w-[var(--container-narrow)] space-y-8 text-sm text-[var(--color-text-muted)]">
+      <PlaceholderNotice text={LEGAL_PLACEHOLDER_NOTICE} />
+
+      <div class="space-y-2">
+        <h2 class="text-lg font-semibold text-[var(--color-text)]">1. Educational &amp; Informational Use</h2>
+        <p>Content, tutorials, checklists, and future calculators on this website are provided for educational and informational purposes. Consulting or training engagements are governed by separate written agreements.</p>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="text-lg font-semibold text-[var(--color-text)]">2. Intellectual Property</h2>
+        <p>Original writing, guides, templates, and website materials belong to Ashish Mishra unless otherwise credited. Replace with specific reuse/licensing rules approved by counsel.</p>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="text-lg font-semibold text-[var(--color-text)]">3. Acceptable Use &amp; Governing Law</h2>
+        <p>Users must not abuse forms, attempt unauthorized access to administrative endpoints, or scrape restricted content. Insert finalized jurisdiction and dispute-resolution terms prior to launch.</p>
+      </div>
+    </div>
+  </section>
+</PublicLayout>

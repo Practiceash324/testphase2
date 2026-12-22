@@ -1,0 +1,90 @@
+﻿PHASE 5 — FORMS, LEADS, THANK YOU PAGES AND CONTENT MANAGEMENT
+Continue from the approved project.
+1. Flexible form builder
+Create an admin-managed form builder.
+Support:
+* Create/edit/duplicate forms.
+* Add/remove/reorder fields.
+* Required/optional settings.
+* Validation.
+* Placeholders.
+* Help text.
+* Notification recipients.
+* Thank You Page selection.
+* Activate/deactivate.
+Field types:
+* Text.
+* Email.
+* Phone.
+* Number.
+* Textarea.
+* Dropdown.
+* Radio.
+* Checkbox.
+* Date.
+* URL.
+* Hidden attribution.
+* Secure file upload where enabled.
+2. Form templates
+Create:
+* Contact.
+* Consultation.
+* Training enquiry.
+* Course registration.
+* Newsletter.
+Ordinary changes must not require source-code changes or redeployment.
+3. Submission workflow
+Implement:
+1. Frontend validation.
+2. Backend validation.
+3. Sanitization.
+4. Spam protection.
+5. Rate limiting.
+6. Duplicate checks.
+7. Database storage.
+8. Email notifications.
+9. Visitor confirmation where applicable.
+10. Correct Thank You Page redirect.
+Save submissions before redirecting.
+Email failure must not lose saved submissions.
+Track delivery status and allow retry.
+Do not expose private data in URLs.
+4. Thank You Pages
+Create unique experiences for:
+* Contact.
+* Consultation.
+* Training.
+* Newsletter.
+Admin should control supported headings, descriptions, CTAs, next steps, and related resources.
+Do not allow direct page visits to falsely generate conversion events.
+Use noindex where appropriate.
+5. Lead management
+Implement search, filters, statuses, assignment, notes, source attribution, UTM information, authorized exports, and notification status.
+6. Blog management
+Support draft, preview, publishing, unpublishing, scheduling where supported, archiving, categories, tags, images, metadata, and comments.
+Preserve hybrid MDX and database-managed content.
+Clearly document Git-managed versus admin-managed blog updates.
+7. Page content management
+Manage supported:
+* Homepage content.
+* About.
+* Services.
+* Training.
+* Testimonials.
+* Case studies.
+* CTA.
+* Navigation.
+* Footer.
+* SEO.
+Implement section visibility, content editing, design locking, content locking, approved variants, preview, ordering where supported, and restoration.
+Do not allow arbitrary code editing.
+8. Media library
+Implement upload, search, organization, replacement, alt text, metadata, file validation, and access restrictions.
+9. Testing
+Test form submissions, database persistence, notification failure handling, redirects, role permissions, content updates, and media handling.
+10. Deployment readiness
+Keep the project Git-compatible.
+Document new D1 migrations and any required Cloudflare environment configuration.
+Do not request account access or deploy.
+Provide the updated project ZIP where appropriate.
+Stop after Phase 5 and wait for approval.

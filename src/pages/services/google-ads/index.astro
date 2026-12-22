@@ -1,0 +1,45 @@
+---
+import PublicLayout from '@layouts/PublicLayout.astro';
+import PageHeader from '@components/shared/PageHeader.astro';
+import PlaceholderNotice from '@components/shared/PlaceholderNotice.astro';
+import CTA from '@components/public/CTA.astro';
+import { CTA_SECTION } from '../../../data/public-content';
+---
+
+<PublicLayout
+  title="Google Ads Services"
+  description="Google Ads campaign architecture, search audits, bidding strategy, and conversion tracking alignment by Ashish Mishra."
+>
+  <PageHeader
+    kicker="Services · Google Ads"
+    title="Google Ads built on clean intent and accurate conversion signals."
+    description="Account structure, search-term control, landing-page alignment, and verified conversion action configuration for lead-gen and ecommerce advertisers."
+  />
+
+  <section class="border-b border-[var(--color-border)] bg-[var(--color-bg)] py-16">
+    <div class="container-page grid gap-10 lg:grid-cols-12">
+      <div class="space-y-6 lg:col-span-7">
+        <h2 class="text-2xl font-bold text-[var(--color-text)]">What This Covers</h2>
+        <ul class="divide-y divide-[var(--color-border)] border-y border-[var(--color-border)] text-sm text-[var(--color-text-muted)]">
+          <li class="py-4"><strong class="text-[var(--color-text)]">Account &amp; Search Audit:</strong> Identify wasted spend, overlap, weak match types, and broken conversion actions.</li>
+          <li class="py-4"><strong class="text-[var(--color-text)]">Campaign Structure:</strong> Organize Search and Performance Max campaigns around business margins and real enquiry quality.</li>
+          <li class="py-4"><strong class="text-[var(--color-text)]">Conversion Tracking Alignment:</strong> Separate primary conversion goals from micro-events and prepare enhanced conversions.</li>
+          <li class="py-4"><strong class="text-[var(--color-text)]">Ongoing Review &amp; Reporting:</strong> Clear summaries tied to cost per qualified lead, return on ad spend, and action priorities.</li>
+        </ul>
+        <PlaceholderNotice text="Pricing, minimum ad-spend thresholds, and SLA notes are editable placeholders — finalize before launch." />
+      </div>
+
+      <aside class="surface-card h-fit p-6 sm:p-8 lg:col-span-5">
+        <h3 class="text-lg font-semibold text-[var(--color-text)]">Best Suited For</h3>
+        <ul class="mt-4 space-y-2.5 text-sm text-[var(--color-text-muted)]">
+          <li>&middot; Service businesses generating leads via forms or calls</li>
+          <li>&middot; Ecommerce stores needing reliable purchase attribution</li>
+          <li>&middot; In-house teams seeking a structured second-opinion audit</li>
+        </ul>
+        <a href="/contact/" class="btn-primary mt-6 w-full">Discuss Google Ads</a>
+      </aside>
+    </div>
+  </section>
+
+  <CTA section={CTA_SECTION} />
+</PublicLayout>

@@ -1,0 +1,119 @@
+---
+import PublicLayout from '@layouts/PublicLayout.astro';
+import { getRuntimeEnv } from '../../db/client';
+import type { D1DatabaseLike } from '../../db/types';
+import {
+  THANK_YOU_PAGES,
+  consumeOneTimeConversionToken,
+  parseConversionCookie,
+  type ThankYouPageContent,
+} from '../../features/submissions/thank-you';
+import { applySecurityHeaders } from '../../security/headers';
+
+export const prerender = false;
+
+applySecurityHeaders(Astro.response.headers, true);
+
+const rawType = (Astro.params.type ?? 'contact').toLowerCase();
+const validTypes: ThankYouPageContent['slug'][] = ['contact', 'consultation', 'training', 'newsletter'];
+const slug: ThankYouPageContent['slug'] = validTypes.includes(rawType as ThankYouPageContent['slug'])
+  ? (rawType as ThankYouPageContent['slug'])
+  : 'contact';
+
+const page = THANK_YOU_PAGES[slug];
+
+const env = getRuntimeEnv(Astro.locals);
+const rawConvToken = parseConversionCookie(Astro.request.headers.get('cookie'));
+
+let shouldFireConversion = false;
+if (rawConvToken && env.DB) {
+  const result = await consumeOneTimeConversionToken(
+    env.DB as unknown as D1DatabaseLike,
+    rawConvToken,
+  );
+  shouldFireConversion = result.valid;
+}
+
+// Always clear the one-time cookie so refreshes cannot re-send it
+if (rawConvToken) {
+  const isSecure =
+    Astro.url.protocol === 'https:' ||
+    Astro.request.headers.get('x-forwarded-proto') === 'https';
+  Astro.response.headers.append(
+    'set-cookie',
+    `am_conv_once=; Path=/thank-you/; Max-Age=0; HttpOnly; SameSite=Lax${isSecure ? '; Secure' : ''}`,
+  );
+}
+---
+
+<PublicLayout
+  title={page.title}
+  description={page.description}
+  noindex={true}
+>
+  <section class="border-b border-[var(--color-border)] bg-[var(--color-bg)] py-16 sm:py-24">
+    <div class="container-page max-w-3xl">
+      <p class="font-[var(--font-mono)] text-xs uppercase tracking-[0.08em] text-[var(--color-accent)]">
+        {page.kicker}
+      </p>
+      <h1 class="mt-3 font-[var(--font-display)] text-[var(--text-3xl)] font-semibold tracking-tight text-[var(--color-text)]">
+        {page.title}
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-[var(--color-text-muted)]">
+        {page.description}
+      </p>
+
+      <div class="surface-card mt-8 p-6 sm:p-8">
+        <h2 class="text-sm font-semibold uppercase tracking-[0.06em] text-[var(--color-text)]">
+          What happens next
+        </h2>
+        <ol class="mt-4 list-decimal space-y-2.5 pl-5 text-sm leading-relaxed text-[var(--color-text-muted)]">
+          {page.nextSteps.map((step) => (
+            <li>{step}</li>
+          ))}
+        </ol>
+
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href={page.primaryCta.href} class="btn-primary">
+            {page.primaryCta.label}
+          </a>
+          <a href={page.secondaryCta.href} class="btn-secondary">
+            {page.secondaryCta.label}
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-8 grid gap-4 sm:grid-cols-2">
+        {page.relatedResources.map((item) => (
+          <a
+            href={item.href}
+            class="surface-card block p-5 transition-colors hover:border-[var(--color-border-strong)]"
+          >
+            <h3 class="text-sm font-semibold text-[var(--color-text)]">{item.label}</h3>
+            <p class="mt-1 text-xs leading-relaxed text-[var(--color-text-muted)]">{item.summary}</p>
+          </a>
+        ))}
+      </div>
+
+      {!shouldFireConversion && (
+        <p class="mt-8 text-xs text-[var(--color-text-subtle)]">
+          Direct visits or refreshed views do not trigger duplicate conversion tracking events.
+        </p>
+      )}
+    </div>
+  </section>
+
+  {shouldFireConversion && (
+    <script
+      is:inline
+      define:vars={{ eventName: page.eventName, formSlug: page.slug }}
+    >
+      if (typeof window.amTrackEvent === 'function') {
+        window.amTrackEvent(eventName, {
+          form_type: formSlug,
+          conversion_source: 'server_verified',
+        });
+      }
+    </script>
+  )}
+</PublicLayout>

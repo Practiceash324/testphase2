@@ -1,0 +1,55 @@
+﻿PHASE 7 — MARKETING TOOLS AND AUTOMATION
+Continue from the approved project.
+1. Initial tools
+Implement:
+* UTM Builder.
+* ROAS Calculator.
+* CPC Calculator.
+* Campaign Planning Utility.
+Each tool should include:
+* Responsive interface.
+* Clear instructions.
+* Input validation.
+* Accurate calculations.
+* Formula explanations.
+* Reset functionality.
+* Copy/export where appropriate.
+2. Future tools architecture
+Prepare a modular architecture for:
+* CPA Calculator.
+* CPL Calculator.
+* ROI Calculator.
+* Conversion Rate Calculator.
+* Marketing Budget Planner.
+* Campaign Performance Analysis.
+* Tracking utilities.
+Do not implement unnecessary features.
+3. Admin controls
+Allow authorized users to manage:
+* Tool visibility.
+* Descriptions.
+* Categories.
+* Supported settings.
+* Preview.
+4. Automation readiness
+Prepare secure architecture for future:
+* Email automation.
+* Lead notifications.
+* Lead assignment.
+* Follow-up workflows.
+* Newsletter integrations.
+* Webhooks.
+* CRM integrations.
+* n8n and Make integrations.
+5. Security
+Validate inputs, protect API credentials, apply rate limits, handle failures, and restrict integration permissions.
+Do not allow unrestricted executable code or unsafe webhook configurations.
+6. Testing
+Test calculations against known examples.
+Test invalid input, edge cases, responsive layouts, and tool interactions.
+7. Git and Cloudflare compatibility
+Ensure all implemented features remain compatible with the existing Git-connected Cloudflare deployment workflow.
+Do not push or deploy.
+8. Completion report
+Provide tools implemented, formulas, files, test results, configuration requirements, limitations, and updated project ZIP where appropriate.
+Stop after Phase 7 and wait for approval.

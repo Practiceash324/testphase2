@@ -1,15 +1,93 @@
 ---
-import { site } from '../../content/site';
-const path = [['Ad click','Visitor arrives with campaign data'],['Tag','Browser records the action'],['Server','Event is checked and matched'],['Report','You see what worked']];
+import type { SectionConfig } from '../../types/sections';
+import type { HeroContent, VerifiedMetric } from '../../data/public-content';
+
+export interface Props {
+  section: SectionConfig<HeroContent>;
+  metrics?: readonly VerifiedMetric[];
+}
+
+const { section, metrics = [] } = Astro.props;
+const { content, variant } = section;
+const isCompact = variant === 'compact';
 ---
-<section class="wrap grid gap-10 py-section lg:grid-cols-[3fr_2fr] lg:items-center">
-  <div>
-    <h1 class="font-display text-display font-bold leading-tight">Run better ads by measuring them properly</h1>
-    <p class="mt-5 text-lg text-muted max-w-xl">{site.name}: {site.summary}</p>
-    <div class="mt-8 flex flex-wrap gap-3"><a class="btn" href="/contact/">Discuss your project</a><a class="btn-outline" href="/training/">See training</a></div>
+
+<section
+  data-section-id={section.id}
+  data-section-variant={section.variant}
+  data-design-locked={String(section.designLocked)}
+  data-content-locked={String(section.contentLocked)}
+  class="bg-[var(--color-surface)] border-b border-[var(--color-border)]"
+>
+  <div class:list={['container-page', isCompact ? 'py-14 sm:py-16' : 'py-16 sm:py-24']}>
+    <div class="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="flex flex-col justify-center lg:col-span-7">
+        <p class="text-sm font-medium text-[var(--color-text-subtle)]">
+          {content.kicker}
+        </p>
+        <h1 class="mt-4 max-w-2xl text-[var(--text-hero)] font-bold leading-[var(--leading-tight)] text-[var(--color-text)]">
+          {content.headline}
+        </h1>
+        <p class="mt-6 max-w-xl text-base leading-[var(--leading-normal)] text-[var(--color-text-muted)] sm:text-lg">
+          {content.subheadline}
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a href={content.primaryCta.href} class="btn-primary">
+            {content.primaryCta.label}
+          </a>
+          <a href={content.secondaryCta.href} class="btn-secondary">
+            {content.secondaryCta.label}
+          </a>
+        </div>
+      </div>
+
+      {/* Intentional typographic architectural frame — avoids fabricating a portrait photo */}
+      <div class="lg:col-span-5">
+        <div class="flex h-full min-h-[280px] flex-col justify-between rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-surface-subtle)] p-8 lg:min-h-[380px]">
+          <div class="flex items-center justify-between text-xs text-[var(--color-text-subtle)]">
+            <span>Portrait Placeholder</span>
+            <span class="tabular-nums">3 : 4 / 4 : 5</span>
+          </div>
+
+          <div class="my-8 flex flex-col items-center justify-center text-center">
+            <svg
+              class="h-24 w-24 text-[var(--color-border-strong)]"
+              viewBox="0 0 96 96"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect x="8" y="8" width="80" height="80" rx="16" stroke="currentColor" stroke-width="1.25" />
+              <circle cx="48" cy="38" r="14" stroke="currentColor" stroke-width="1.25" />
+              <path d="M24 72c4-11 13-17 24-17s20 6 24 17" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" />
+            </svg>
+            <p class="mt-4 max-w-xs text-sm text-[var(--color-text-muted)]">
+              {content.visualNote}
+            </p>
+          </div>
+
+          <div class="border-t border-[var(--color-border)] pt-4 text-xs text-[var(--color-text-subtle)]">
+            Ashish Mishra &middot; Verified photo slot
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {metrics.length > 0 && (
+      <div class="mt-14 grid gap-6 border-t border-[var(--color-border)] pt-10 sm:grid-cols-2 lg:grid-cols-4">
+        {metrics.map((metric) => (
+          <div>
+            <p class="font-display text-2xl font-bold tracking-tight text-[var(--color-text)] tabular-nums sm:text-3xl">
+              {metric.value}
+            </p>
+            <p class="mt-1 text-sm font-semibold text-[var(--color-text)]">
+              {metric.label}
+            </p>
+            <p class="mt-0.5 text-xs text-[var(--color-text-subtle)]">
+              {metric.detail}
+            </p>
+          </div>
+        ))}
+      </div>
+    )}
   </div>
-  <figure class="rounded-card border border-line p-6">
-    <figcaption class="font-display font-bold">How a conversion gets measured</figcaption>
-    <ol class="signal mt-5">{path.map(([t, d]) => <li><strong>{t}</strong><span class="block text-muted">{d}</span></li>)}</ol>
-  </figure>
 </section>

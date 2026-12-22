@@ -1,52 +1,32 @@
-# Ashish Mishra Platform (Phase 1: foundation)
+# Ashish Mishra Personal Brand Platform
 
-Astro 7, TypeScript, React, Tailwind 4, Cloudflare Workers.
+Modular personal-brand, consulting, training, content, lead-generation, admin CMS, analytics, and marketing-tools platform for **Ashish Mishra**, built on **Astro**, **React 19**, **Tailwind CSS v4**, and **Cloudflare Workers**.
 
-## Setup
-Requires Node 22.12+ and npm.
+> **Current Status:** Phases 1–8 implemented in code and verified with automated checks and builds. External Cloudflare bindings (`SITE_URL`, D1, R2, Turnstile, Resend, and optional tracking IDs) are intentionally left as placeholders for you to configure when deploying. Visual design presets remain provisional and previewable at `/preview/`.
 
-    npm ci                      # install exact locked versions
-    cp .env.example .env        # Windows PowerShell: copy .env.example .env
+## Documentation Map
+- `docs/ARCHITECTURE.md` — Core architecture & Cloudflare Workers Free 10 ms CPU strategy
+- `docs/DATABASE.md` — D1 schema, migrations, and R2 adapter guide
+- `docs/SECURITY.md` — Passwordless auth, TOTP, 6-role RBAC matrix, and owner bootstrap steps
+- `docs/CONTENT_AND_FORMS.md` — Form builder, lead workflow, Thank You gating, hybrid MDX/D1 blog, page locks, media library
+- `docs/TRACKING.md` — Consent-first GTM/GA4/Ads/Meta event spec, attribution, and future CAPI/offline blueprint
+- `docs/AUTOMATION.md` — Marketing tools formulas, registry, and safe outbound webhook helper
+- `docs/QA_AND_LAUNCH_CHECKLIST.md` — Feature status matrix, security checklist, Git workflow, and Cloudflare launch guide
+- `docs/DEPLOYMENT.md` — Step-by-step Cloudflare Workers Builds setup
 
+## Commands
 | Command | Purpose |
-|---|---|
-| `npm run dev` | Local development |
-| `npm run check` | Type checking |
-| `npm test` | Tests |
-| `npm run build` | Production build |
-| `npm run preview` | Run the build in the local Workers runtime (build first) |
-| `npm run verify` | Check, test and build |
+| :--- | :--- |
+| `npm run dev` | Local Astro dev server on port `3000` (Node mode) |
+| `npm run dev:cf` | Local Astro dev server with Cloudflare `workerd` runtime (for D1/R2 in VS Code) |
+| `npm run typecheck` | Run `astro check && tsc --noEmit` |
+| `npm test` | Run Vitest automated test suite |
+| `npm run build` | Build static assets + Cloudflare Worker bundle into `dist/` |
+| `npm run clean` | Remove `dist/` and `.astro/` |
 
-## Structure
-    src/components/{public,admin,shared}  UI (empty until Phase 2/4)
-    src/layouts   src/pages               Routes; pages/api = server endpoints
-    src/features                          Business modules
-    src/config    src/content             Toggles / editable content
-    src/styles                            Design tokens (global.css; no Tailwind config file in v4)
-    src/db  migrations                    D1 code and SQL (Phase 3)
-    src/integrations  src/security        External services / security helpers
-    tests  docs  public
+## Cloudflare Workers Builds Settings (When Ready)
+- **Build command:** `npm run build`
+- **Deploy command:** `npx wrangler deploy`
+- **Worker name:** Match `"name"` in `wrangler.jsonc` (`ashish-mishra-platform`)
 
-## Environment
-`PUBLIC_SITE_URL` is read at build time. It is the only variable now.
-Future secrets go in `.dev.vars` locally and Cloudflare Worker secrets in production, never in Git.
-
-## Git workflow
-    git init -b main
-    git add .
-    git commit -m "Phase 1: foundation"
-    git remote add origin <your-repository-url>
-    git push -u origin main
-
-Skip `git init` and `remote add` if your repository already exists. Commit `package-lock.json`.
-
-## Cloudflare (Workers Builds, manual settings)
-- Project type: **Worker**, not Pages. Its name must match `name` in `wrangler.jsonc`.
-- Build command: `npm run build`
-- Deploy command: `npx wrangler deploy`
-- Root directory: repository root
-- Build variable: `PUBLIC_SITE_URL`
-- Node version: taken from `.nvmrc`
-- Output: `dist/client` (static files) and `dist/server` (Worker), configured by the adapter
-- No D1, R2 or KV bindings in this phase
-- After deploying, open `/api/health`; it should return `{"status":"ok"}`
+See `docs/QA_AND_LAUNCH_CHECKLIST.md` for full pre-deploy and post-deploy checklists (including removing `/public/assets/aistudio/` prompt files before going live).

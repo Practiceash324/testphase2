@@ -1,5 +1,9 @@
+# Provisional robots.txt (Phase 1 foundation)
+# Update sitemap URL and disallow rules as public routes are approved in Phase 2/8.
 User-agent: *
 Allow: /
+Disallow: /admin/
 Disallow: /api/
+Disallow: /thank-you/
 
-Sitemap: https://ashishmishra.com/sitemap.xml
+Sitemap: https://ashishmishra.com/sitemap-index.xml

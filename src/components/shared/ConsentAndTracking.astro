@@ -1,0 +1,217 @@
+---
+/**
+ * Consent-gated analytics and tag loader (Phase 6).
+ * Non-essential scripts (GTM, GA4, Google Ads, Meta Pixel) NEVER load until
+ * the visitor explicitly grants consent via the bottom banner.
+ * Optional public IDs come from build-time env vars (safe to leave blank until needed).
+ */
+const gtmId = (import.meta.env.PUBLIC_GTM_ID ?? '').trim();
+const ga4Id = (import.meta.env.PUBLIC_GA4_MEASUREMENT_ID ?? '').trim();
+const adsId = (import.meta.env.PUBLIC_GOOGLE_ADS_ID ?? '').trim();
+const metaPixelId = (import.meta.env.PUBLIC_META_PIXEL_ID ?? '').trim();
+---
+
+<div
+  id="am-consent-banner"
+  hidden
+  role="dialog"
+  aria-live="polite"
+  aria-label="Privacy and cookie preferences"
+  class="fixed right-4 bottom-4 left-4 z-50 mx-auto max-w-2xl rounded-[var(--radius-lg)] border border-[var(--color-border-strong)] bg-[var(--color-surface)] p-4 shadow-[var(--shadow-md)] sm:p-5"
+>
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="min-w-0">
+      <p class="text-sm font-semibold text-[var(--color-text)]">Privacy &amp; measurement preferences</p>
+      <p class="mt-1 text-xs leading-relaxed text-[var(--color-text-muted)]">
+        Essential storage runs for form security and navigation. Optional analytics and conversion tags stay off unless you opt in.{' '}
+        <a href="/privacy-policy/" class="underline underline-offset-4 hover:text-[var(--color-text)]">
+          Learn more
+        </a>
+      </p>
+    </div>
+    <div class="flex shrink-0 flex-wrap gap-2">
+      <button
+        type="button"
+        id="am-consent-reject"
+        class="rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-medium text-[var(--color-text)] hover:bg-[var(--color-surface-subtle)] cursor-pointer"
+      >
+        Reject optional
+      </button>
+      <button
+        type="button"
+        id="am-consent-accept"
+        class="rounded-[var(--radius-md)] bg-[var(--color-accent)] px-3 py-1.5 text-xs font-semibold text-[var(--color-accent-contrast)] hover:bg-[var(--color-accent-hover)] cursor-pointer"
+      >
+        Accept all
+      </button>
+    </div>
+  </div>
+</div>
+
+<script is:inline define:vars={{ gtmId, ga4Id, adsId, metaPixelId }}>
+  (function () {
+    var CONSENT_KEY = 'am_consent_v1';
+    var ATTR_KEY = 'am_attribution_v1';
+    var PII_RE = /email|phone|mobile|name|message|address|password|token|secret/i;
+
+    // First-touch attribution capture (stored in sessionStorage only — no third-party cookies)
+    try {
+      var existingAttr = sessionStorage.getItem(ATTR_KEY);
+      var url = new URL(window.location.href);
+      var hasUtm =
+        url.searchParams.has('utm_source') ||
+        url.searchParams.has('utm_medium') ||
+        url.searchParams.has('utm_campaign');
+      if (!existingAttr || hasUtm) {
+        var snapshot = {
+          utm_source: (url.searchParams.get('utm_source') || '').slice(0, 100),
+          utm_medium: (url.searchParams.get('utm_medium') || '').slice(0, 100),
+          utm_campaign: (url.searchParams.get('utm_campaign') || '').slice(0, 120),
+          utm_content: (url.searchParams.get('utm_content') || '').slice(0, 120),
+          utm_term: (url.searchParams.get('utm_term') || '').slice(0, 120),
+          landing_page: (url.pathname + url.search).slice(0, 240),
+          referrer: (document.referrer || '').slice(0, 240),
+        };
+        sessionStorage.setItem(ATTR_KEY, JSON.stringify(snapshot));
+      }
+    } catch (_err) {
+      /* Ignore storage restrictions */
+    }
+
+    function readConsent() {
+      try {
+        var raw = localStorage.getItem(CONSENT_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch (_err) {
+        return null;
+      }
+    }
+
+    function sanitize(params) {
+      var out = {};
+      if (!params || typeof params !== 'object') return out;
+      Object.keys(params).forEach(function (k) {
+        if (PII_RE.test(k)) return;
+        var v = params[k];
+        if (typeof v === 'string') out[k] = v.slice(0, 120);
+        else if (typeof v === 'number' && isFinite(v)) out[k] = v;
+        else if (typeof v === 'boolean') out[k] = v;
+      });
+      return out;
+    }
+
+    var tagsLoaded = false;
+    function loadConsentedTags(consent) {
+      if (tagsLoaded || !consent) return;
+      if (!consent.analytics && !consent.marketing) return;
+      tagsLoaded = true;
+
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+      window.gtag('consent', 'default', {
+        analytics_storage: consent.analytics ? 'granted' : 'denied',
+        ad_storage: consent.marketing ? 'granted' : 'denied',
+        ad_user_data: consent.marketing ? 'granted' : 'denied',
+        ad_personalization: consent.marketing ? 'granted' : 'denied',
+      });
+
+      if (consent.analytics && gtmId) {
+        var gtmScript = document.createElement('script');
+        gtmScript.async = true;
+        gtmScript.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(gtmId);
+        document.head.appendChild(gtmScript);
+      } else if (consent.analytics && ga4Id) {
+        var gaScript = document.createElement('script');
+        gaScript.async = true;
+        gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga4Id);
+        document.head.appendChild(gaScript);
+        window.gtag('js', new Date());
+        window.gtag('config', ga4Id);
+        if (consent.marketing && adsId) {
+          window.gtag('config', adsId);
+        }
+      }
+
+      if (consent.marketing && metaPixelId) {
+        // Lightweight Meta Pixel bootstrap only after marketing consent
+        var n = (window.fbq = function () {
+          n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+        });
+        if (!window._fbq) window._fbq = n;
+        n.push = n;
+        n.loaded = true;
+        n.version = '2.0';
+        n.queue = [];
+        var fbScript = document.createElement('script');
+        fbScript.async = true;
+        fbScript.src = 'https://connect.facebook.net/en_US/fbevents.js';
+        document.head.appendChild(fbScript);
+        window.fbq('init', metaPixelId);
+        window.fbq('track', 'PageView');
+      }
+    }
+
+    var firedEventKeys = {};
+    window.amTrackEvent = function (eventName, params) {
+      var consent = readConsent();
+      if (!consent || (!consent.analytics && !consent.marketing)) return;
+
+      var clean = sanitize(params);
+      var dedupKey = eventName + ':' + (clean.form_type || '') + ':' + (clean.tool || '');
+      if (eventName !== 'tool_interaction' && eventName !== 'cta_click' && firedEventKeys[dedupKey]) {
+        return;
+      }
+      firedEventKeys[dedupKey] = true;
+
+      if (consent.analytics && Array.isArray(window.dataLayer)) {
+        window.dataLayer.push(Object.assign({ event: eventName }, clean));
+      }
+      if (consent.marketing && typeof window.fbq === 'function' && (eventName === 'form_submit' || eventName === 'consultation_request' || eventName === 'training_enquiry')) {
+        window.fbq('track', 'Lead', { content_category: clean.form_type || eventName });
+      }
+    };
+
+    var banner = document.getElementById('am-consent-banner');
+    var acceptBtn = document.getElementById('am-consent-accept');
+    var rejectBtn = document.getElementById('am-consent-reject');
+
+    var isAdminRoute = window.location.pathname.indexOf('/admin') === 0;
+    var existing = readConsent();
+
+    if (existing) {
+      if (!isAdminRoute) loadConsentedTags(existing);
+    } else if (banner && !isAdminRoute) {
+      banner.removeAttribute('hidden');
+    }
+
+    function saveChoice(analytics, marketing) {
+      var next = { analytics: analytics, marketing: marketing, decidedAt: new Date().toISOString() };
+      try {
+        localStorage.setItem(CONSENT_KEY, JSON.stringify(next));
+      } catch (_err) {
+        /* Ignore storage errors */
+      }
+      if (banner) banner.setAttribute('hidden', '');
+      if (analytics || marketing) {
+        loadConsentedTags(next);
+        window.amTrackEvent('page_view', { page_path: window.location.pathname });
+      }
+    }
+
+    if (acceptBtn) acceptBtn.addEventListener('click', function () { saveChoice(true, true); });
+    if (rejectBtn) rejectBtn.addEventListener('click', function () { saveChoice(false, false); });
+
+    // Track explicit CTA clicks safely (no PII)
+    document.addEventListener('click', function (ev) {
+      var target = ev.target && ev.target.closest ? ev.target.closest('a.btn-primary, a.btn-secondary') : null;
+      if (!target) return;
+      window.amTrackEvent('cta_click', {
+        cta_label: (target.textContent || '').trim().slice(0, 60),
+        cta_href: target.getAttribute('href') || '',
+      });
+    });
+  })();
+</script>

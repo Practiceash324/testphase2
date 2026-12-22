@@ -1,9 +1,36 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
+  // IMPORTANT: Keep `name` aligned with your Worker name in Cloudflare Workers Builds.
   "name": "ashish-mishra-platform",
   "main": "@astrojs/cloudflare/entrypoints/server",
-  "compatibility_date": "2026-09-01",
-  "compatibility_flags": ["nodejs_compat"],
-  "assets": { "directory": "./dist", "binding": "ASSETS" },
-  "observability": { "enabled": true }
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./dist/client"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "SITE_URL": "https://ashishmishra.com",
+    "PUBLIC_ENVIRONMENT": "development"
+  }
+  // Phase 3 bindings (add manually after creating resources in your Cloudflare dashboard):
+  // "d1_databases": [
+  //   {
+  //     "binding": "DB",
+  //     "database_name": "ashish-mishra-db",
+  //     "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+  //     "migrations_dir": "src/db/migrations"
+  //   }
+  // ],
+  // "r2_buckets": [
+  //   {
+  //     "binding": "MEDIA_BUCKET",
+  //     "bucket_name": "ashish-mishra-media"
+  //   }
+  // ]
 }

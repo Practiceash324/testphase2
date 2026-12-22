@@ -1,0 +1,59 @@
+---
+import PublicLayout from '@layouts/PublicLayout.astro';
+import PageHeader from '@components/shared/PageHeader.astro';
+import TrackingMeasurement from '@components/public/TrackingMeasurement.astro';
+import PlaceholderNotice from '@components/shared/PlaceholderNotice.astro';
+import CTA from '@components/public/CTA.astro';
+import { CTA_SECTION, TRACKING_SECTION } from '../../../data/public-content';
+---
+
+<PublicLayout
+  title="Advanced Tracking & Measurement"
+  description="GA4, Google Tag Manager, ecommerce tracking, service-based lead tracking, Google Ads conversions, Meta CAPI, and server-side tracking implementation."
+>
+  <PageHeader
+    kicker="Services · Advanced Tracking"
+    title="Dependable tracking across browser, server, and reporting."
+    description="GA4, Google Tag Manager, ecommerce data layers, service-based lead tracking, Google Ads conversions, Meta Pixel and Conversions API, and server-side tracking."
+  />
+
+  <section class="border-b border-[var(--color-border)] bg-[var(--color-surface)] py-16">
+    <div class="container-page grid gap-6 md:grid-cols-2">
+      <div class="surface-card bg-[var(--color-bg)] p-6 sm:p-8">
+        <h2 class="text-xl font-semibold text-[var(--color-text)]">Ecommerce Tracking</h2>
+        <p class="mt-2 text-sm text-[var(--color-text-muted)]">
+          View item, add to cart, begin checkout, and purchase data layers with
+          transaction IDs, deduplication, and revenue reconciliation.
+        </p>
+      </div>
+      <div class="surface-card bg-[var(--color-bg)] p-6 sm:p-8">
+        <h2 class="text-xl font-semibold text-[var(--color-text)]">Service-Based Lead Tracking</h2>
+        <p class="mt-2 text-sm text-[var(--color-text-muted)]">
+          Verified form-success gating (no refresh duplicates), UTM attribution,
+          click-to-call / WhatsApp interactions, and offline import readiness.
+        </p>
+      </div>
+      <div class="surface-card bg-[var(--color-bg)] p-6 sm:p-8">
+        <h2 class="text-xl font-semibold text-[var(--color-text)]">Google Ads &amp; Meta CAPI</h2>
+        <p class="mt-2 text-sm text-[var(--color-text-muted)]">
+          Consistent event IDs, consent-aware triggers, and clean signal delivery
+          without exposing unnecessary personal data to ad platforms.
+        </p>
+      </div>
+      <div class="surface-card bg-[var(--color-bg)] p-6 sm:p-8">
+        <h2 class="text-xl font-semibold text-[var(--color-text)]">Server-Side Tracking &amp; QA</h2>
+        <p class="mt-2 text-sm text-[var(--color-text-muted)]">
+          Server-side GTM planning, debugging documentation, and handover tests
+          so your team can verify every event after deployment.
+        </p>
+      </div>
+    </div>
+
+    <div class="container-page mt-8">
+      <PlaceholderNotice text="Implementation scopes and supported CMS/platform lists are editable placeholders — update with confirmed packages." />
+    </div>
+  </section>
+
+  <TrackingMeasurement section={TRACKING_SECTION} />
+  <CTA section={CTA_SECTION} />
+</PublicLayout>

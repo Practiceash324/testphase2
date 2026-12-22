@@ -1,0 +1,21 @@
+---
+import PublicLayout from '@layouts/PublicLayout.astro';
+import PageHeader from '@components/shared/PageHeader.astro';
+import Services from '@components/public/Services.astro';
+import CTA from '@components/public/CTA.astro';
+import { CTA_SECTION, SERVICES_SECTION } from '../../data/public-content';
+---
+
+<PublicLayout
+  title="Services"
+  description="Google Ads, Meta Ads, advanced tracking & measurement, and digital marketing consulting services by Ashish Mishra."
+>
+  <PageHeader
+    kicker="Services"
+    title="Practical execution and consulting tied to measurable outcomes."
+    description="Select a dedicated service below for scope details, deliverables, and what is required before starting."
+  />
+
+  <Services section={SERVICES_SECTION} />
+  <CTA section={CTA_SECTION} />
+</PublicLayout>

@@ -1,0 +1,50 @@
+---
+import PublicLayout from '@layouts/PublicLayout.astro';
+import PageHeader from '@components/shared/PageHeader.astro';
+import PlaceholderNotice from '@components/shared/PlaceholderNotice.astro';
+import CTA from '@components/public/CTA.astro';
+import { CTA_SECTION } from '../../../data/public-content';
+---
+
+<PublicLayout
+  title="Corporate Training"
+  description="Custom online and offline corporate workshops covering Google Ads, Meta Ads, SEO, GA4, GTM, and performance measurement."
+>
+  <PageHeader
+    kicker="Training · Corporate"
+    title="Custom workshops built around your team's live marketing stack."
+    description="Hands-on online or offline sessions tailored to your channels, tracking container, reporting workflow, and team experience level."
+  />
+
+  <section class="border-b border-[var(--color-border)] bg-[var(--color-bg)] py-16">
+    <div class="container-page grid gap-6 lg:grid-cols-3">
+      <div class="surface-card p-6">
+        <p class="font-mono text-xs text-[var(--color-text-subtle)] tabular-nums">01.</p>
+        <h2 class="mt-2 text-lg font-semibold text-[var(--color-text)]">Needs Discovery</h2>
+        <p class="mt-2 text-sm text-[var(--color-text-muted)]">
+          Review current team workflows, ad accounts, and measurement gaps before shaping the syllabus.
+        </p>
+      </div>
+      <div class="surface-card p-6">
+        <p class="font-mono text-xs text-[var(--color-text-subtle)] tabular-nums">02.</p>
+        <h2 class="mt-2 text-lg font-semibold text-[var(--color-text)]">Hands-On Delivery</h2>
+        <p class="mt-2 text-sm text-[var(--color-text-muted)]">
+          Practical exercises using real frameworks for paid campaigns, SEO audits, GTM, GA4, and reporting.
+        </p>
+      </div>
+      <div class="surface-card p-6">
+        <p class="font-mono text-xs text-[var(--color-text-subtle)] tabular-nums">03.</p>
+        <h2 class="mt-2 text-lg font-semibold text-[var(--color-text)]">Post-Session Reference</h2>
+        <p class="mt-2 text-sm text-[var(--color-text-muted)]">
+          Actionable checklists and implementation notes your team can keep using after the workshop ends.
+        </p>
+      </div>
+    </div>
+
+    <div class="container-page mt-8">
+      <PlaceholderNotice text="Available workshop formats, batch sizes, and pricing are editable placeholders — enquire via /contact/ to discuss custom scope." />
+    </div>
+  </section>
+
+  <CTA section={CTA_SECTION} />
+</PublicLayout>

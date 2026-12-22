@@ -1,0 +1,55 @@
+---
+import type { SectionConfig } from '../../types/sections';
+import type { ExpertiseContent } from '../../data/public-content';
+
+export interface Props {
+  section: SectionConfig<ExpertiseContent>;
+}
+
+const { section } = Astro.props;
+const { content } = section;
+---
+
+<section
+  id="expertise"
+  data-section-id={section.id}
+  data-section-variant={section.variant}
+  data-design-locked={String(section.designLocked)}
+  data-content-locked={String(section.contentLocked)}
+  class="border-b border-[var(--color-border)] bg-[var(--color-surface)] py-16 sm:py-24"
+>
+  <div class="container-page">
+    <div class="max-w-2xl">
+      <p class="text-sm font-medium text-[var(--color-text-subtle)]">
+        {content.kicker}
+      </p>
+      <h2 class="mt-3 text-[var(--text-3xl)] font-bold leading-[var(--leading-snug)] text-[var(--color-text)]">
+        {content.headline}
+      </h2>
+      <p class="mt-3 text-base text-[var(--color-text-muted)]">
+        {content.intro}
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-8 lg:grid-cols-3">
+      {content.groups.map((group) => (
+        <div class="border-t border-[var(--color-border)] pt-6">
+          <p class="font-mono text-xs text-[var(--color-text-subtle)] tabular-nums">
+            {group.index}
+          </p>
+          <h3 class="mt-2 text-lg font-semibold text-[var(--color-text)]">
+            {group.title}
+          </h3>
+          <p class="mt-2 text-sm text-[var(--color-text-muted)]">
+            {group.description}
+          </p>
+          <ul class="mt-5 divide-y divide-[var(--color-border)] text-sm text-[var(--color-text)]">
+            {group.items.map((item) => (
+              <li class="py-2">{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

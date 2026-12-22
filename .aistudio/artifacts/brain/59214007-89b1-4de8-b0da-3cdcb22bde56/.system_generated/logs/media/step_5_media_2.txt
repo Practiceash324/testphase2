@@ -1,0 +1,80 @@
+PHASE 2 — PUBLIC WEBSITE AND COMPONENT-BASED DESIGN
+Continue from the approved Phase 1 project.
+Do not recreate the project or replace its architecture.
+Objectives
+Build the public-facing website using a premium, scalable, responsive component-based architecture.
+1. Design approval workflow
+Before building all pages:
+* Propose homepage wireframe.
+* Propose section hierarchy.
+* Present design direction.
+* Present typography and colour options.
+* Explain the proposed component system.
+Do not finalize the visual identity without user approval.
+Develop an independently previewable design sample before integrating the entire visual system.
+2. Public pages
+Implement:
+* Home.
+* About.
+* Experience.
+* Expertise.
+* Services.
+* Google Ads.
+* Meta Ads.
+* Advanced Tracking.
+* Consulting.
+* Training.
+* Courses.
+* Corporate Training.
+* Case Studies.
+* Blog landing.
+* Tools landing.
+* Resources.
+* Contact.
+* Privacy Policy.
+* Terms.
+* Disclaimer.
+3. Homepage components
+Develop reusable components for:
+* Header.
+* Hero.
+* About.
+* Expertise.
+* Services.
+* Training.
+* Tracking and measurement.
+* Case studies.
+* Testimonials.
+* Blog previews.
+* CTA.
+* Footer.
+Only use verified information. Keep placeholders clearly marked.
+4. Independent component preview
+Create a practical way to preview and refine components independently.
+Use a lightweight development preview approach where useful. Do not introduce an unnecessary additional framework or large dependency.
+Ensure component styling can be changed without rewriting unrelated pages.
+5. Section control readiness
+Prepare component interfaces to support future:
+* Content editing.
+* Visibility.
+* Approved variants.
+* Design locking.
+* Content locking.
+* Ordering where supported.
+Do not build the full admin system in this phase.
+6. Responsive design
+Test desktop, laptop, tablet, and mobile.
+7. Motion and interaction
+Implement purposeful animations, hover effects, and transitions.
+Respect reduced-motion preferences and avoid unnecessary JavaScript.
+8. SEO and performance
+Implement metadata, semantic structure, canonical support, optimized images, internal links, and accessibility basics.
+9. Verification
+Test all implemented routes, links, interactions, responsive layouts, and production build.
+10. Git-to-Cloudflare compatibility
+Ensure all code remains compatible with the approved Git-based Cloudflare build process.
+Do not push or deploy.
+11. Completion report
+List pages, components, files, tests, build results, limitations, and local preview instructions.
+Provide updated project files or ZIP where appropriate.
+Stop after Phase 2 and wait for approval.

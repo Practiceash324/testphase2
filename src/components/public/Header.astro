@@ -1,17 +1,102 @@
 ---
-import { nav, site } from '../../content/site';
-const here = Astro.url.pathname;
+import { SITE_CONFIG } from '@config/site';
+import { HEADER_NAV_LINKS, HEADER_PRIMARY_CTA } from '../../data/site-navigation';
+
+const currentPath = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === '/' ? currentPath === '/' : currentPath.startsWith(href);
 ---
-<a href="#main" class="sr-only focus:not-sr-only focus:block p-3">Skip to content</a>
-<header class="border-b border-line">
-  <div class="wrap flex flex-wrap items-center justify-between gap-3 py-4">
-    <a href="/" class="font-display text-xl font-bold">{site.name}</a>
-    <nav aria-label="Main" class="hidden lg:flex gap-5">
-      {nav.map(([label, href]) => <a class="link" href={href} aria-current={here.startsWith(href) ? 'page' : undefined}>{label}</a>)}
+
+<header class="sticky top-0 z-40 border-b border-[var(--color-border)] bg-[var(--color-surface)]/95 backdrop-blur-sm">
+  <div class="container-page flex h-16 items-center justify-between gap-8">
+    {/* Zone 1: Single-line Brand wordmark */}
+    <a
+      href="/"
+      class="font-display text-lg font-bold tracking-tight text-[var(--color-text)] whitespace-nowrap shrink-0"
+    >
+      {SITE_CONFIG.brandName}
+    </a>
+
+    {/* Zone 2: 5 concise single-line text links */}
+    <nav aria-label="Primary" class="hidden md:flex items-center gap-7">
+      {HEADER_NAV_LINKS.map((link) => (
+        <a
+          href={link.href}
+          aria-current={isActive(link.href) ? 'page' : undefined}
+          class:list={[
+            'text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-[var(--color-text)] hover:underline underline-offset-4',
+            isActive(link.href)
+              ? 'text-[var(--color-text)] underline decoration-[var(--color-accent)]'
+              : 'text-[var(--color-text-muted)]',
+          ]}
+        >
+          {link.label}
+        </a>
+      ))}
     </nav>
-    <details class="lg:hidden">
-      <summary class="cursor-pointer py-2">Menu</summary>
-      <nav aria-label="Mobile" class="grid gap-3 py-3">{nav.map(([label, href]) => <a class="link" href={href}>{label}</a>)}</nav>
-    </details>
+
+    {/* Zone 3: 1 primary action + mobile menu button */}
+    <div class="flex items-center gap-3 shrink-0">
+      <a href={HEADER_PRIMARY_CTA.href} class="btn-primary hidden sm:inline-flex">
+        {HEADER_PRIMARY_CTA.label}
+      </a>
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="Toggle navigation menu"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-md)] border border-[var(--color-border)] text-[var(--color-text)] md:hidden"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="mobile-nav-drawer"
+    hidden
+    class="border-t border-[var(--color-border)] bg-[var(--color-surface)] md:hidden"
+  >
+    <nav aria-label="Mobile" class="container-page flex flex-col gap-1 py-4">
+      {HEADER_NAV_LINKS.map((link) => (
+        <a
+          href={link.href}
+          aria-current={isActive(link.href) ? 'page' : undefined}
+          class:list={[
+            'flex min-h-[44px] items-center rounded-[var(--radius-md)] px-3 text-sm font-medium transition-colors',
+            isActive(link.href)
+              ? 'bg-[var(--color-surface-subtle)] text-[var(--color-text)]'
+              : 'text-[var(--color-text-muted)] hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-text)]',
+          ]}
+        >
+          {link.label}
+        </a>
+      ))}
+      <a href={HEADER_PRIMARY_CTA.href} class="btn-primary mt-2 w-full">
+        {HEADER_PRIMARY_CTA.label}
+      </a>
+    </nav>
   </div>
 </header>
+
+<script is:inline>
+  (function () {
+    var toggle = document.getElementById('mobile-menu-toggle');
+    var drawer = document.getElementById('mobile-nav-drawer');
+    if (!toggle || !drawer) return;
+    toggle.addEventListener('click', function () {
+      var isOpen = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!isOpen));
+      if (isOpen) {
+        drawer.setAttribute('hidden', '');
+      } else {
+        drawer.removeAttribute('hidden');
+      }
+    });
+  })();
+</script>

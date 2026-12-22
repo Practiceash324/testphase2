@@ -1,0 +1,247 @@
+---
+export interface Props {
+  formSlug?: 'contact' | 'consultation' | 'training';
+}
+
+const { formSlug = 'contact' } = Astro.props;
+---
+
+<div class="surface-card p-6 sm:p-8">
+  <h2 class="text-xl font-semibold text-[var(--color-text)]">Send an Enquiry</h2>
+  <p class="mt-2 text-sm text-[var(--color-text-muted)]">
+    Submissions are validated, spam-protected, stored in Cloudflare D1 with campaign attribution, and redirected to a dedicated confirmation page.
+  </p>
+
+  <form
+    id="platform-contact-form"
+    data-default-slug={formSlug}
+    class="mt-6 space-y-5"
+    novalidate
+  >
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label for="cf-name" class="block text-sm font-medium text-[var(--color-text)]">
+          Full name <span class="text-red-600">*</span>
+        </label>
+        <input
+          id="cf-name"
+          name="full_name"
+          type="text"
+          required
+          autocomplete="name"
+          placeholder="Your full name"
+          class="mt-1.5 w-full rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-3.5 py-2.5 text-sm text-[var(--color-text)] placeholder:text-[var(--color-text-subtle)] focus:border-[var(--color-accent)] focus:outline-none"
+        />
+      </div>
+      <div>
+        <label for="cf-email" class="block text-sm font-medium text-[var(--color-text)]">
+          Email address <span class="text-red-600">*</span>
+        </label>
+        <input
+          id="cf-email"
+          name="email"
+          type="email"
+          required
+          autocomplete="email"
+          placeholder="you@example.com"
+          class="mt-1.5 w-full rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-3.5 py-2.5 text-sm text-[var(--color-text)] placeholder:text-[var(--color-text-subtle)] focus:border-[var(--color-accent)] focus:outline-none"
+        />
+      </div>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label for="cf-phone" class="block text-sm font-medium text-[var(--color-text)]">
+          Phone (optional)
+        </label>
+        <input
+          id="cf-phone"
+          name="phone"
+          type="tel"
+          autocomplete="tel"
+          placeholder="+91 ..."
+          class="mt-1.5 w-full rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-3.5 py-2.5 text-sm text-[var(--color-text)] placeholder:text-[var(--color-text-subtle)] focus:border-[var(--color-accent)] focus:outline-none"
+        />
+      </div>
+      <div>
+        <label for="cf-topic" class="block text-sm font-medium text-[var(--color-text)]">
+          Enquiry type <span class="text-red-600">*</span>
+        </label>
+        <select
+          id="cf-topic"
+          name="topic"
+          class="mt-1.5 w-full rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-3.5 py-2.5 text-sm text-[var(--color-text)] focus:border-[var(--color-accent)] focus:outline-none"
+        >
+          <option value="consulting">Performance Marketing Consulting</option>
+          <option value="tracking">Advanced Tracking &amp; Measurement Setup</option>
+          <option value="google-meta-ads">Google Ads / Meta Ads Management</option>
+          <option value="training">Individual or Corporate Training</option>
+          <option value="general">General Enquiry</option>
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <label for="cf-message" class="block text-sm font-medium text-[var(--color-text)]">
+        Message <span class="text-red-600">*</span>
+      </label>
+      <textarea
+        id="cf-message"
+        name="message"
+        rows="4"
+        required
+        placeholder="Briefly describe your goals, current setup, or training needs."
+        class="mt-1.5 w-full rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-3.5 py-2.5 text-sm text-[var(--color-text)] placeholder:text-[var(--color-text-subtle)] focus:border-[var(--color-accent)] focus:outline-none"
+      ></textarea>
+    </div>
+
+    <label class="flex items-start gap-2.5 text-xs leading-relaxed text-[var(--color-text-muted)] cursor-pointer">
+      <input
+        id="cf-consent"
+        name="consent_granted"
+        type="checkbox"
+        required
+        class="mt-0.5 h-4 w-4 rounded border-[var(--color-border-strong)] accent-[var(--color-accent)]"
+      />
+      <span>
+        I consent to my enquiry details being stored solely to respond to this request, in line with the{' '}
+        <a href="/privacy-policy/" class="underline underline-offset-4 hover:text-[var(--color-text)]">
+          Privacy Policy
+        </a>.
+      </span>
+    </label>
+
+    <div class="flex flex-wrap items-center gap-4">
+      <button type="submit" id="cf-submit" class="btn-primary">
+        Submit Enquiry
+      </button>
+      <button type="reset" class="btn-secondary">
+        Reset
+      </button>
+    </div>
+
+    <div
+      id="cf-feedback"
+      role="status"
+      hidden
+      class="rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-notice-bg)] px-4 py-3 text-sm text-[var(--color-text-muted)]"
+    ></div>
+  </form>
+</div>
+
+<script is:inline>
+  (function () {
+    var form = document.getElementById('platform-contact-form');
+    var feedback = document.getElementById('cf-feedback');
+    var submitBtn = document.getElementById('cf-submit');
+    if (!form || !feedback) return;
+
+    var interactionTracked = false;
+    form.addEventListener('focusin', function () {
+      if (interactionTracked) return;
+      interactionTracked = true;
+      if (typeof window.amTrackEvent === 'function') {
+        window.amTrackEvent('contact_interaction', { interaction: 'form_focus' });
+      }
+    });
+
+    form.addEventListener('reset', function () {
+      feedback.setAttribute('hidden', '');
+      feedback.textContent = '';
+    });
+
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      var nameInput = document.getElementById('cf-name');
+      var emailInput = document.getElementById('cf-email');
+      var phoneInput = document.getElementById('cf-phone');
+      var topicInput = document.getElementById('cf-topic');
+      var messageInput = document.getElementById('cf-message');
+      var consentInput = document.getElementById('cf-consent');
+
+      var fullName = nameInput ? nameInput.value.trim() : '';
+      var email = emailInput ? emailInput.value.trim() : '';
+      var phone = phoneInput ? phoneInput.value.trim() : '';
+      var topic = topicInput ? topicInput.value : 'general';
+      var message = messageInput ? messageInput.value.trim() : '';
+      var consent = Boolean(consentInput && consentInput.checked);
+
+      function showMessage(text, isError) {
+        feedback.textContent = text;
+        feedback.classList.toggle('border-red-300', isError);
+        feedback.classList.toggle('bg-red-50', isError);
+        feedback.classList.toggle('text-red-900', isError);
+        feedback.removeAttribute('hidden');
+      }
+
+      if (!fullName || fullName.length < 2) {
+        showMessage('Please enter your full name.', true);
+        return;
+      }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showMessage('Please enter a valid email address.', true);
+        return;
+      }
+      if (!message || message.length < 5) {
+        showMessage('Please share a brief message about your enquiry.', true);
+        return;
+      }
+      if (!consent) {
+        showMessage('Please confirm consent before submitting your enquiry.', true);
+        return;
+      }
+
+      // Map selected topic to the right D1 form definition / thank-you experience
+      var formSlug = form.getAttribute('data-default-slug') || 'contact';
+      if (topic === 'consulting' || topic === 'tracking') formSlug = 'consultation';
+      if (topic === 'training') formSlug = 'training';
+
+      var attribution = {};
+      try {
+        attribution = JSON.parse(sessionStorage.getItem('am_attribution_v1') || '{}');
+      } catch (_err) {
+        attribution = {};
+      }
+
+      if (submitBtn) submitBtn.disabled = true;
+      showMessage('Submitting your enquiry securely...', false);
+
+      try {
+        var res = await fetch('/api/forms/submit/', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            form_slug: formSlug,
+            full_name: fullName,
+            email: email,
+            phone: phone,
+            topic: topic,
+            message: message,
+            consent_granted: true,
+            attribution: attribution,
+          }),
+        });
+        var data = await res.json();
+
+        if (res.ok && data.redirectPath) {
+          window.location.href = data.redirectPath;
+          return;
+        }
+
+        if (res.status === 503) {
+          showMessage(
+            'Your enquiry was validated locally. Live storage is paused until Cloudflare D1 is connected in your deployment environment.',
+            false,
+          );
+          return;
+        }
+
+        showMessage(data.message || 'Unable to submit enquiry right now. Please try again.', true);
+      } catch (_err) {
+        showMessage('Network error while submitting your enquiry. Please try again.', true);
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+  })();
+</script>

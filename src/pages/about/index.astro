@@ -1,0 +1,50 @@
+---
+import PublicLayout from '@layouts/PublicLayout.astro';
+import PageHeader from '@components/shared/PageHeader.astro';
+import PlaceholderNotice from '@components/shared/PlaceholderNotice.astro';
+import CTA from '@components/public/CTA.astro';
+import { ABOUT_SECTION, CTA_SECTION, VERIFIED_METRICS } from '../../data/public-content';
+---
+
+<PublicLayout
+  title="About"
+  description="Learn about Ashish Mishra — 4+ years at NDMIT, 5,000+ learners trained online and offline, focused on performance marketing, training, and advanced tracking."
+>
+  <PageHeader
+    kicker="About"
+    title="Practitioner first, educator by discipline."
+    description="Ashish Mishra works across digital marketing training, performance marketing consulting, and advanced measurement systems."
+  />
+
+  <section class="border-b border-[var(--color-border)] bg-[var(--color-bg)] py-16">
+    <div class="container-page grid gap-12 lg:grid-cols-12">
+      <div class="space-y-5 text-base text-[var(--color-text-muted)] lg:col-span-7">
+        {ABOUT_SECTION.content.paragraphs.map((paragraph) => (
+          <p class="max-w-[68ch]">{paragraph}</p>
+        ))}
+
+        <PlaceholderNotice text="Editable biography slots — add verified career milestones, speaking appearances, and official photograph via Phase 5 CMS once approved." />
+      </div>
+
+      <aside class="lg:col-span-5">
+        <div class="surface-card divide-y divide-[var(--color-border)] p-6">
+          {VERIFIED_METRICS.map((metric) => (
+            <div class="py-4 first:pt-0 last:pb-0">
+              <p class="font-display text-2xl font-bold text-[var(--color-text)] tabular-nums">
+                {metric.value}
+              </p>
+              <p class="mt-0.5 text-sm font-semibold text-[var(--color-text)]">
+                {metric.label}
+              </p>
+              <p class="mt-0.5 text-xs text-[var(--color-text-subtle)]">
+                {metric.detail}
+              </p>
+            </div>
+          ))}
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <CTA section={CTA_SECTION} />
+</PublicLayout>

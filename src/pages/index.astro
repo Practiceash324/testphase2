@@ -1,9 +1,76 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import HomeSection from '../components/public/HomeSection.astro';
-import { homeSections, visibleSections } from '../config/sections';
-import { site } from '../content/site';
+import PublicLayout from '@layouts/PublicLayout.astro';
+import Hero from '@components/public/Hero.astro';
+import About from '@components/public/About.astro';
+import Expertise from '@components/public/Expertise.astro';
+import Services from '@components/public/Services.astro';
+import Training from '@components/public/Training.astro';
+import TrackingMeasurement from '@components/public/TrackingMeasurement.astro';
+import CaseStudies from '@components/public/CaseStudies.astro';
+import Testimonials from '@components/public/Testimonials.astro';
+import BlogPreviews from '@components/public/BlogPreviews.astro';
+import CTA from '@components/public/CTA.astro';
+import { SITE_CONFIG } from '@config/site';
+import { sortVisibleSections } from '../types/sections';
+import {
+  ABOUT_SECTION,
+  BLOG_PREVIEWS_SECTION,
+  CASE_STUDIES_SECTION,
+  CTA_SECTION,
+  EXPERTISE_SECTION,
+  HERO_SECTION,
+  HOMEPAGE_SECTIONS,
+  SERVICES_SECTION,
+  TESTIMONIALS_SECTION,
+  TRACKING_SECTION,
+  TRAINING_SECTION,
+  VERIFIED_METRICS,
+} from '../data/public-content';
+
+const orderedSections = sortVisibleSections(HOMEPAGE_SECTIONS);
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE_CONFIG.brandName,
+  jobTitle: 'Digital Marketing Trainer, Performance Marketing Consultant & Advanced Tracking Practitioner',
+  worksFor: {
+    '@type': 'Organization',
+    name: 'NDMIT',
+  },
+  url: SITE_CONFIG.siteUrl,
+};
 ---
-<BaseLayout title={site.name} description={site.summary}>
-  {visibleSections(homeSections).map((settings) => <HomeSection settings={settings} />)}
-</BaseLayout>
+
+<PublicLayout
+  title="Ashish Mishra — Performance Marketing Trainer, Consultant & Tracking Practitioner"
+  description="Digital marketing and performance marketing trainer with 4+ years at NDMIT and 5,000+ learners trained. Consulting across Google Ads, Meta Ads, SEO, GA4, GTM, and advanced tracking."
+  structuredData={personSchema}
+>
+  {orderedSections.map((section) => {
+    switch (section.id) {
+      case 'hero':
+        return <Hero section={HERO_SECTION} metrics={VERIFIED_METRICS} />;
+      case 'about':
+        return <About section={ABOUT_SECTION} />;
+      case 'expertise':
+        return <Expertise section={EXPERTISE_SECTION} />;
+      case 'services':
+        return <Services section={SERVICES_SECTION} />;
+      case 'training':
+        return <Training section={TRAINING_SECTION} />;
+      case 'tracking':
+        return <TrackingMeasurement section={TRACKING_SECTION} />;
+      case 'case-studies':
+        return <CaseStudies section={CASE_STUDIES_SECTION} />;
+      case 'testimonials':
+        return <Testimonials section={TESTIMONIALS_SECTION} />;
+      case 'blog-previews':
+        return <BlogPreviews section={BLOG_PREVIEWS_SECTION} />;
+      case 'cta':
+        return <CTA section={CTA_SECTION} />;
+      default:
+        return null;
+    }
+  })}
+</PublicLayout>

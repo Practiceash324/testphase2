@@ -1,0 +1,14 @@
+---
+export interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+---
+
+<div
+  role="note"
+  class="rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-notice-bg)] px-4 py-3 text-sm text-[var(--color-notice-text)]"
+>
+  {text}
+</div>

@@ -1,0 +1,46 @@
+---
+import PublicLayout from '@layouts/PublicLayout.astro';
+import PageHeader from '@components/shared/PageHeader.astro';
+import BlogPreviews from '@components/public/BlogPreviews.astro';
+import CTA from '@components/public/CTA.astro';
+import NewsletterForm from '@components/public/NewsletterForm.astro';
+import { BLOG_PREVIEWS_SECTION, CTA_SECTION } from '../../data/public-content';
+---
+
+<PublicLayout
+  title="Blog & Technical Tutorials"
+  description="Planned hybrid blog combining Git-managed MDX technical tutorials with admin-managed digital marketing articles."
+>
+  <PageHeader
+    kicker="Blog & Tutorials"
+    title="Practical guides across performance marketing and tracking."
+    description="Deep technical tutorials will be authored as Git-managed MDX files; frequently updated articles will be published via the Phase 5 admin dashboard."
+  />
+
+  <section class="border-b border-[var(--color-border)] bg-[var(--color-bg)] py-12">
+    <div class="container-page grid gap-6 md:grid-cols-2">
+      <div class="surface-card p-6">
+        <p class="text-xs font-medium text-[var(--color-text-subtle)]">Source 01 &middot; Git / VS Code</p>
+        <h2 class="mt-2 text-lg font-semibold text-[var(--color-text)]">MDX Technical Tutorials</h2>
+        <p class="mt-2 text-sm text-[var(--color-text-muted)]">
+          Best for code-heavy GA4, GTM, data layer, and server-side tracking walkthroughs that benefit from version control and static prerendering.
+        </p>
+      </div>
+      <div class="surface-card p-6">
+        <p class="text-xs font-medium text-[var(--color-text-subtle)]">Source 02 &middot; Admin Dashboard (Phase 5)</p>
+        <h2 class="mt-2 text-lg font-semibold text-[var(--color-text)]">Database-Managed Articles</h2>
+        <p class="mt-2 text-sm text-[var(--color-text-muted)]">
+          Best for timely marketing commentary, checklists, drafts, scheduling, and comment moderation managed directly in `/admin/`.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <BlogPreviews section={BLOG_PREVIEWS_SECTION} />
+  <section class="border-b border-[var(--color-border)] bg-[var(--color-bg)] py-12">
+    <div class="container-page max-w-3xl">
+      <NewsletterForm sourcePage="/blog/" />
+    </div>
+  </section>
+  <CTA section={CTA_SECTION} />
+</PublicLayout>

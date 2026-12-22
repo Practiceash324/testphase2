@@ -1,0 +1,62 @@
+---
+import type { SectionConfig } from '../../types/sections';
+import type { BlogPreviewContent } from '../../data/public-content';
+import PlaceholderNotice from '@components/shared/PlaceholderNotice.astro';
+
+export interface Props {
+  section: SectionConfig<BlogPreviewContent>;
+}
+
+const { section } = Astro.props;
+const { content } = section;
+---
+
+<section
+  id="blog-previews"
+  data-section-id={section.id}
+  data-section-variant={section.variant}
+  data-design-locked={String(section.designLocked)}
+  data-content-locked={String(section.contentLocked)}
+  class="border-b border-[var(--color-border)] bg-[var(--color-surface)] py-16 sm:py-24"
+>
+  <div class="container-page">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div class="max-w-2xl">
+        <p class="text-sm font-medium text-[var(--color-text-subtle)]">
+          {content.kicker}
+        </p>
+        <h2 class="mt-3 text-[var(--text-3xl)] font-bold leading-[var(--leading-snug)] text-[var(--color-text)]">
+          {content.headline}
+        </h2>
+        <p class="mt-3 text-base text-[var(--color-text-muted)]">
+          {content.intro}
+        </p>
+      </div>
+      <a href={content.cta.href} class="text-sm font-semibold text-[var(--color-accent)] underline-offset-4 hover:underline whitespace-nowrap shrink-0">
+        {content.cta.label} &rarr;
+      </a>
+    </div>
+
+    <div class="mt-6">
+      <PlaceholderNotice text={content.notice} />
+    </div>
+
+    <div class="mt-8 grid gap-6 md:grid-cols-3">
+      {content.items.map((post) => (
+        <article class="flex flex-col justify-between border-t border-[var(--color-border)] pt-6">
+          <div>
+            <p class="text-xs text-[var(--color-text-subtle)]">
+              {post.category} &middot; {post.sourceType}
+            </p>
+            <h3 class="mt-2 text-lg font-semibold leading-snug text-[var(--color-text)]">
+              {post.title}
+            </h3>
+            <p class="mt-2 text-sm text-[var(--color-text-muted)]">
+              {post.summary}
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

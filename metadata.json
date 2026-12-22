@@ -1,0 +1,6 @@
+{
+  "name": "Ashish Mishra Personal Brand Platform",
+  "description": "Modular Astro, React, Tailwind CSS, and Cloudflare Workers personal-brand platform for Ashish Mishra — digital marketing trainer, performance marketing consultant, and advanced tracking practitioner.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

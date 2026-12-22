@@ -1,0 +1,41 @@
+---
+import type { SectionConfig } from '../../types/sections';
+import type { CtaContent } from '../../data/public-content';
+
+export interface Props {
+  section: SectionConfig<CtaContent>;
+}
+
+const { section } = Astro.props;
+const { content } = section;
+---
+
+<section
+  id="cta"
+  data-section-id={section.id}
+  data-section-variant={section.variant}
+  data-design-locked={String(section.designLocked)}
+  data-content-locked={String(section.contentLocked)}
+  class="bg-[var(--color-bg)] py-16 sm:py-24"
+>
+  <div class="container-page">
+    <div class="surface-card flex flex-col gap-8 p-8 sm:p-12 lg:flex-row lg:items-center lg:justify-between">
+      <div class="max-w-2xl">
+        <h2 class="text-[var(--text-3xl)] font-bold leading-[var(--leading-snug)] text-[var(--color-text)]">
+          {content.headline}
+        </h2>
+        <p class="mt-3 text-base text-[var(--color-text-muted)]">
+          {content.body}
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 shrink-0">
+        <a href={content.primaryCta.href} class="btn-primary">
+          {content.primaryCta.label}
+        </a>
+        <a href={content.secondaryCta.href} class="btn-secondary">
+          {content.secondaryCta.label}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

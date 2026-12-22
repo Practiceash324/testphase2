@@ -1,0 +1,123 @@
+---
+export interface Props {
+  sourcePage?: string;
+}
+
+const { sourcePage = Astro.url.pathname } = Astro.props;
+---
+
+<div class="surface-card p-6 sm:p-8">
+  <h2 class="text-lg font-semibold text-[var(--color-text)]">Subscribe to Practical Updates</h2>
+  <p class="mt-1.5 text-sm text-[var(--color-text-muted)]">
+    Occasional notes on Google Ads, Meta Ads, server-side tracking, and free marketing tools. Unsubscribe anytime.
+  </p>
+
+  <form
+    data-newsletter-form
+    data-source-page={sourcePage}
+    class="mt-5 space-y-4"
+    novalidate
+  >
+    <div class="flex flex-col gap-3 sm:flex-row">
+      <input
+        type="email"
+        name="email"
+        required
+        autocomplete="email"
+        placeholder="you@domain.com"
+        aria-label="Email address"
+        class="flex-1 rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-3.5 py-2.5 text-sm text-[var(--color-text)] placeholder:text-[var(--color-text-subtle)] focus:border-[var(--color-accent)] focus:outline-none"
+      />
+      <button type="submit" class="btn-primary shrink-0">
+        Subscribe
+      </button>
+    </div>
+
+    <label class="flex items-start gap-2.5 text-xs leading-relaxed text-[var(--color-text-muted)] cursor-pointer">
+      <input
+        type="checkbox"
+        name="consent"
+        required
+        class="mt-0.5 h-4 w-4 rounded border-[var(--color-border-strong)] accent-[var(--color-accent)]"
+      />
+      <span>
+        I consent to receiving email updates and have reviewed the{' '}
+        <a href="/privacy-policy/" class="underline underline-offset-4 hover:text-[var(--color-text)]">
+          Privacy Policy
+        </a>.
+      </span>
+    </label>
+
+    <p data-newsletter-feedback role="status" class="hidden text-xs font-medium text-[var(--color-text-muted)]"></p>
+  </form>
+</div>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('[data-newsletter-form]').forEach(function (form) {
+      if (form.getAttribute('data-bound') === 'true') return;
+      form.setAttribute('data-bound', 'true');
+
+      form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        var feedback = form.querySelector('[data-newsletter-feedback]');
+        var emailInput = form.querySelector('input[name="email"]');
+        var consentInput = form.querySelector('input[name="consent"]');
+        var submitBtn = form.querySelector('button[type="submit"]');
+        if (!feedback || !emailInput || !consentInput) return;
+
+        var email = emailInput.value.trim();
+        var consented = Boolean(consentInput.checked);
+
+        feedback.classList.remove('hidden', 'text-red-700', 'text-emerald-800');
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          feedback.textContent = 'Please enter a valid email address.';
+          feedback.classList.add('text-red-700');
+          return;
+        }
+        if (!consented) {
+          feedback.textContent = 'Please tick the consent checkbox to subscribe.';
+          feedback.classList.add('text-red-700');
+          return;
+        }
+
+        var attribution = {};
+        try {
+          attribution = JSON.parse(sessionStorage.getItem('am_attribution_v1') || '{}');
+        } catch (_err) {
+          attribution = {};
+        }
+
+        if (submitBtn) submitBtn.disabled = true;
+        feedback.textContent = 'Saving your subscription...';
+
+        try {
+          var res = await fetch('/api/newsletter/subscribe/', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({
+              email: email,
+              consent_granted: true,
+              source_page: form.getAttribute('data-source-page') || window.location.pathname,
+              attribution: attribution,
+            }),
+          });
+          var data = await res.json();
+          if (res.ok && data.redirectPath) {
+            window.location.href = data.redirectPath;
+            return;
+          }
+          feedback.textContent =
+            data.message ||
+            'Subscription storage is pending Cloudflare D1 setup. Your details were not transmitted externally.';
+          feedback.classList.add('text-red-700');
+        } catch (_err) {
+          feedback.textContent = 'Network error while saving your subscription.';
+          feedback.classList.add('text-red-700');
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+      });
+    });
+  })();
+</script>

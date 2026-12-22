@@ -1,0 +1,38 @@
+---
+import PublicLayout from '@layouts/PublicLayout.astro';
+import PageHeader from '@components/shared/PageHeader.astro';
+import PlaceholderNotice from '@components/shared/PlaceholderNotice.astro';
+import { LEGAL_PLACEHOLDER_NOTICE } from '../../data/public-content';
+---
+
+<PublicLayout
+  title="Disclaimer"
+  description="Provisional disclaimer noting no guaranteed marketing outcomes and third-party platform independence."
+>
+  <PageHeader
+    kicker="Legal · Disclaimer"
+    title="Disclaimer"
+    description="Provisional disclosure regarding performance marketing results, educational content, and third-party platforms."
+  />
+
+  <section class="bg-[var(--color-bg)] py-14">
+    <div class="container-page max-w-[var(--container-narrow)] space-y-8 text-sm text-[var(--color-text-muted)]">
+      <PlaceholderNotice text={LEGAL_PLACEHOLDER_NOTICE} />
+
+      <div class="space-y-2">
+        <h2 class="text-lg font-semibold text-[var(--color-text)]">1. No Guaranteed Results</h2>
+        <p>Digital marketing, paid advertising, SEO, and tracking outcomes depend on product-market fit, creative quality, budgets, competition, and execution. Nothing on this website guarantees specific leads, revenue, or returns.</p>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="text-lg font-semibold text-[var(--color-text)]">2. Platform Independence</h2>
+        <p>References to Google Ads, Google Analytics 4, Google Tag Manager, Meta Ads, Cloudflare, and other platforms are for descriptive purposes only and do not imply endorsement or affiliation unless explicitly stated and verified.</p>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="text-lg font-semibold text-[var(--color-text)]">3. Placeholder Content Notice</h2>
+        <p>Sections currently marked as placeholders await verified assets, client approvals, and final legal review prior to public launch.</p>
+      </div>
+    </div>
+  </section>
+</PublicLayout>

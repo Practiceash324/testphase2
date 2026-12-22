@@ -1,0 +1,82 @@
+PHASE 3 — BACKEND AND DATABASE IMPLEMENTATION
+Continue from the existing project. Preserve working frontend functionality.
+Objectives
+Implement the server-side foundation using the approved Cloudflare-compatible architecture.
+1. Database
+Integrate Cloudflare D1.
+Plan and implement appropriate schemas for:
+* Admin users.
+* Roles and permissions.
+* User-role relationships.
+* Authentication/session records.
+* Form definitions.
+* Form fields.
+* Form submissions.
+* Leads.
+* Lead notes.
+* Blog posts.
+* Categories and tags.
+* Comments.
+* Media assets.
+* Pages.
+* Navigation.
+* Newsletter subscribers.
+* Site settings.
+* Redirects.
+* Notifications.
+* Audit logs.
+Use indexes, constraints, foreign keys, and appropriate data types.
+2. Migrations
+Use version-controlled migrations.
+Provide:
+* Initial schema migration.
+* Subsequent migrations.
+* Development seed data where appropriate.
+* Migration execution instructions.
+* Rollback considerations.
+Never manually change production schema without a migration.
+3. Backend structure
+Separate:
+* API endpoints.
+* Services.
+* Database access.
+* Validation.
+* Authentication.
+* Authorization.
+* Integrations.
+* Error handling.
+Use appropriate TypeScript types.
+4. R2 storage
+Prepare secure media storage integration.
+Support:
+* Images.
+* Documents.
+* Media metadata.
+* Public/private access separation.
+* Upload validation.
+* File restrictions.
+5. Environment and secrets
+Prepare .env.example.
+Keep all secrets server-side.
+Document manual configuration requirements.
+Never request actual API keys, passwords, tokens, or account access.
+6. Reliability
+Implement appropriate:
+* Input validation.
+* Parameterized database queries.
+* Error handling.
+* Rate-limit architecture.
+* Secure logging.
+* Failure handling.
+7. Git and deployment readiness
+Ensure migrations, configuration, and source code are committed-ready.
+Do not put real credentials in Git.
+Clearly document any manual Cloudflare database or storage configuration.
+8. Testing
+Verify available local backend functionality, migrations, validation, and database operations.
+Distinguish local verification from production configuration that requires user action.
+9. Completion report
+Provide schema, migrations, backend modules, tests, build results, configuration instructions, and project ZIP where appropriate.
+Do not request external account access.
+Do not push or deploy.
+Stop after Phase 3 and wait for approval.

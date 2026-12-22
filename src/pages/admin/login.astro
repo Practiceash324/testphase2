@@ -1,0 +1,44 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import AdminLoginForm from '../../components/admin/AdminLoginForm';
+import { getRuntimeEnv } from '../../db/client';
+import { getAuthenticatedContext } from '../../security/auth';
+import { applySecurityHeaders } from '../../security/headers';
+import type { D1DatabaseLike } from '../../db/types';
+
+export const prerender = false;
+
+applySecurityHeaders(Astro.response.headers, true);
+
+const env = getRuntimeEnv(Astro.locals);
+const d1Configured = Boolean(env.DB);
+const emailConfigured = Boolean(env.RESEND_API_KEY && env.EMAIL_FROM_ADDRESS);
+
+if (env.DB) {
+  const existing = await getAuthenticatedContext(env.DB as unknown as D1DatabaseLike, Astro.request);
+  if (existing) {
+    return Astro.redirect('/admin/');
+  }
+}
+
+const initialToken = Astro.url.searchParams.get('token') ?? '';
+---
+
+<AdminLayout title="Admin Sign In">
+  <main id="main-content" class="flex min-h-screen flex-col justify-center px-4 py-12 sm:px-6">
+    <div class="mb-8 text-center">
+      <a
+        href="/"
+        class="font-[var(--font-display)] text-lg font-semibold tracking-tight text-[var(--color-text)]"
+      >
+        Ashish Mishra
+      </a>
+    </div>
+    <AdminLoginForm
+      client:load
+      d1Configured={d1Configured}
+      emailConfigured={emailConfigured}
+      initialToken={initialToken}
+    />
+  </main>
+</AdminLayout>

@@ -1,0 +1,83 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import AdminDashboard from '../../components/admin/AdminDashboard';
+import { getRuntimeEnv } from '../../db/client';
+import { getAuthenticatedContext } from '../../security/auth';
+import { applySecurityHeaders } from '../../security/headers';
+import { getAccessibleModules } from '../../security/rbac';
+import type { D1DatabaseLike } from '../../db/types';
+
+export const prerender = false;
+
+applySecurityHeaders(Astro.response.headers, true);
+
+const env = getRuntimeEnv(Astro.locals);
+
+if (!env.DB) {
+  // Fail closed when D1 is not bound — never bypass authentication or show fake data
+  Astro.response.status = 503;
+}
+
+const auth = env.DB
+  ? await getAuthenticatedContext(env.DB as unknown as D1DatabaseLike, Astro.request)
+  : null;
+
+if (env.DB && !auth) {
+  return Astro.redirect('/admin/login/');
+}
+
+const modules = auth ? getAccessibleModules(auth.permissions) : [];
+---
+
+<AdminLayout title="Admin Dashboard">
+  {!env.DB ? (
+    <main id="main-content" class="mx-auto flex min-h-screen max-w-2xl flex-col justify-center px-4 py-16 sm:px-6">
+      <div class="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] p-8 shadow-[var(--shadow-sm)]">
+        <p class="font-[var(--font-mono)] text-xs uppercase tracking-[0.08em] text-[var(--color-text-subtle)]">
+          Protected Admin Console — Fail-Closed
+        </p>
+        <h1 class="mt-2 font-[var(--font-display)] text-2xl font-semibold tracking-tight text-[var(--color-text)]">
+          Backend binding required before sign-in
+        </h1>
+        <p class="mt-3 text-sm leading-relaxed text-[var(--color-text-muted)]">
+          The admin dashboard is locked until Cloudflare D1 (<code class="font-[var(--font-mono)] text-xs">DB</code>) is bound to this Worker so accounts, roles, sessions, and audit logs can be verified server-side.
+        </p>
+
+        <ol class="mt-6 list-decimal space-y-2.5 pl-5 text-sm text-[var(--color-text-muted)]">
+          <li>Create a Cloudflare D1 database and uncomment the <code class="font-[var(--font-mono)] text-xs">d1_databases</code> block in <code class="font-[var(--font-mono)] text-xs">wrangler.jsonc</code>.</li>
+          <li>Apply migrations <code class="font-[var(--font-mono)] text-xs">0001_initial_schema.sql</code> and <code class="font-[var(--font-mono)] text-xs">0002_seed_core_defaults.sql</code>.</li>
+          <li>Set Worker secrets (<code class="font-[var(--font-mono)] text-xs">SESSION_SECRET</code>, <code class="font-[var(--font-mono)] text-xs">RESEND_API_KEY</code>, <code class="font-[var(--font-mono)] text-xs">EMAIL_FROM_ADDRESS</code>) and bootstrap the initial owner account following <code class="font-[var(--font-mono)] text-xs">docs/SECURITY.md</code>.</li>
+        </ol>
+
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a
+            href="/admin/login/"
+            class="rounded-[var(--radius-md)] bg-[var(--color-accent)] px-4 py-2 text-sm font-semibold text-[var(--color-accent-contrast)] hover:bg-[var(--color-accent-hover)]"
+          >
+            Open sign-in page
+          </a>
+          <a
+            href="/"
+            class="rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-4 py-2 text-sm font-medium text-[var(--color-text)] hover:bg-[var(--color-surface-subtle)]"
+          >
+            Return to public site
+          </a>
+        </div>
+      </div>
+    </main>
+  ) : auth ? (
+    <AdminDashboard
+      client:load
+      user={{
+        id: auth.userId,
+        email: auth.email,
+        displayName: auth.displayName,
+        roles: [...auth.roles],
+        permissions: [...auth.permissions],
+        totpEnabled: auth.totpEnabled,
+      }}
+      sessionId={auth.sessionId}
+      modules={modules}
+    />
+  ) : null}
+</AdminLayout>

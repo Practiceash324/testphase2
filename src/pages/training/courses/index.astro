@@ -1,0 +1,43 @@
+---
+import PublicLayout from '@layouts/PublicLayout.astro';
+import PageHeader from '@components/shared/PageHeader.astro';
+import PlaceholderNotice from '@components/shared/PlaceholderNotice.astro';
+import CTA from '@components/public/CTA.astro';
+import { CTA_SECTION } from '../../../data/public-content';
+
+const modules = [
+  { num: '01.', title: 'Performance Marketing', desc: 'Google Ads, Meta Ads, bidding strategy, audience structure, and conversion testing.' },
+  { num: '02.', title: 'Organic & Content Channels', desc: 'SEO, Google Search Console, social media marketing, content, and email workflows.' },
+  { num: '03.', title: 'Web Foundations', desc: 'Website creation fundamentals, landing-page clarity, and lead-capture readiness.' },
+  { num: '04.', title: 'Analytics & Advanced Tracking', desc: 'GA4, GTM, ecommerce & lead tracking, Meta Pixel/CAPI, server-side basics, and reporting.' },
+];
+---
+
+<PublicLayout
+  title="Courses"
+  description="Practical digital marketing, performance marketing, and advanced tracking courses structured around hands-on execution."
+>
+  <PageHeader
+    kicker="Training · Courses"
+    title="Structured learning paths from fundamentals to measurement."
+    description="Built around the same practical curriculum approach refined across 5,000+ online and offline learners."
+  />
+
+  <section class="border-b border-[var(--color-border)] bg-[var(--color-bg)] py-16">
+    <div class="container-page space-y-8">
+      <PlaceholderNotice text="Cohort schedules, fees, duration, and enrolment links are editable placeholders — future LMS is reserved for academy.ashishmishra.com." />
+
+      <div class="grid gap-6 md:grid-cols-2">
+        {modules.map((mod) => (
+          <div class="surface-card p-6 sm:p-8">
+            <p class="font-mono text-xs text-[var(--color-text-subtle)] tabular-nums">{mod.num}</p>
+            <h2 class="mt-2 text-xl font-semibold text-[var(--color-text)]">{mod.title}</h2>
+            <p class="mt-2 text-sm text-[var(--color-text-muted)]">{mod.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTA section={CTA_SECTION} />
+</PublicLayout>

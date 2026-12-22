@@ -1,0 +1,45 @@
+---
+import PublicLayout from '@layouts/PublicLayout.astro';
+import PageHeader from '@components/shared/PageHeader.astro';
+import PlaceholderNotice from '@components/shared/PlaceholderNotice.astro';
+import CTA from '@components/public/CTA.astro';
+import { CTA_SECTION } from '../../../data/public-content';
+---
+
+<PublicLayout
+  title="Meta Ads Services"
+  description="Meta Ads funnel strategy, creative testing cadence, Pixel setup, and Conversions API readiness by Ashish Mishra."
+>
+  <PageHeader
+    kicker="Services · Meta Ads"
+    title="Structured Meta Ads paired with reliable Pixel and CAPI signals."
+    description="Campaign architecture and testing discipline designed around lead quality, ecommerce economics, and accurate event deduplication."
+  />
+
+  <section class="border-b border-[var(--color-border)] bg-[var(--color-bg)] py-16">
+    <div class="container-page grid gap-10 lg:grid-cols-12">
+      <div class="space-y-6 lg:col-span-7">
+        <h2 class="text-2xl font-bold text-[var(--color-text)]">What This Covers</h2>
+        <ul class="divide-y divide-[var(--color-border)] border-y border-[var(--color-border)] text-sm text-[var(--color-text-muted)]">
+          <li class="py-4"><strong class="text-[var(--color-text)]">Funnel &amp; Campaign Architecture:</strong> Clean prospecting, retargeting, and objective alignment without audience fragmentation.</li>
+          <li class="py-4"><strong class="text-[var(--color-text)]">Creative Testing Framework:</strong> Systematic testing across hooks, formats, and landing experiences.</li>
+          <li class="py-4"><strong class="text-[var(--color-text)]">Pixel &amp; Conversions API Review:</strong> Event deduplication, parameter hygiene, and Event Match Quality improvements.</li>
+          <li class="py-4"><strong class="text-[var(--color-text)]">Attribution Cross-Checks:</strong> Align Meta reporting with GA4, CRM outcomes, and UTM parameters.</li>
+        </ul>
+        <PlaceholderNotice text="Engagement tiers and turnaround timelines are editable placeholders — update once finalized." />
+      </div>
+
+      <aside class="surface-card h-fit p-6 sm:p-8 lg:col-span-5">
+        <h3 class="text-lg font-semibold text-[var(--color-text)]">Best Suited For</h3>
+        <ul class="mt-4 space-y-2.5 text-sm text-[var(--color-text-muted)]">
+          <li>&middot; Lead-gen brands improving enquiry quality beyond cheap clicks</li>
+          <li>&middot; Ecommerce brands cleaning up Pixel + CAPI event duplication</li>
+          <li>&middot; Founders seeking practical guidance for their internal media buyer</li>
+        </ul>
+        <a href="/contact/" class="btn-primary mt-6 w-full">Discuss Meta Ads</a>
+      </aside>
+    </div>
+  </section>
+
+  <CTA section={CTA_SECTION} />
+</PublicLayout>

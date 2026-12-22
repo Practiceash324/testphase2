@@ -1,0 +1,178 @@
+---
+import PublicLayout from '@layouts/PublicLayout.astro';
+import PageHeader from '@components/shared/PageHeader.astro';
+import DesignPreviewControls from '@components/shared/DesignPreviewControls';
+import Hero from '@components/public/Hero.astro';
+import About from '@components/public/About.astro';
+import Expertise from '@components/public/Expertise.astro';
+import Services from '@components/public/Services.astro';
+import Training from '@components/public/Training.astro';
+import TrackingMeasurement from '@components/public/TrackingMeasurement.astro';
+import CaseStudies from '@components/public/CaseStudies.astro';
+import Testimonials from '@components/public/Testimonials.astro';
+import BlogPreviews from '@components/public/BlogPreviews.astro';
+import CTA from '@components/public/CTA.astro';
+import ContactForm from '@components/public/ContactForm.astro';
+import { ALL_PUBLIC_ROUTES } from '../../data/site-navigation';
+import {
+  ABOUT_SECTION,
+  BLOG_PREVIEWS_SECTION,
+  CASE_STUDIES_SECTION,
+  CTA_SECTION,
+  EXPERTISE_SECTION,
+  HERO_SECTION,
+  SERVICES_SECTION,
+  TESTIMONIALS_SECTION,
+  TRACKING_SECTION,
+  TRAINING_SECTION,
+  VERIFIED_METRICS,
+} from '../../data/public-content';
+
+const COMPONENT_INDEX = [
+  { id: 'cmp-hero', label: 'Hero + Metrics' },
+  { id: 'cmp-about', label: 'About' },
+  { id: 'cmp-expertise', label: 'Expertise' },
+  { id: 'cmp-services', label: 'Services' },
+  { id: 'cmp-training', label: 'Training' },
+  { id: 'cmp-tracking', label: 'Tracking Layers' },
+  { id: 'cmp-case-studies', label: 'Case Studies' },
+  { id: 'cmp-testimonials', label: 'Testimonials' },
+  { id: 'cmp-blog', label: 'Blog Previews' },
+  { id: 'cmp-cta', label: 'CTA' },
+  { id: 'cmp-contact-form', label: 'Contact Form' },
+];
+---
+
+<PublicLayout
+  title="Design Preview & Component Lab"
+  description="Independently inspect provisional typography/colour options, section-control states, and reusable public components."
+  noindex={true}
+>
+  <PageHeader
+    kicker="Phase 2 · Independent Component & Theme Review (noindex)"
+    title="Design Preview & Component Lab"
+    description="Evaluate all 3 provisional visual directions, test section locking rules, and inspect each reusable component independently before approving the final visual identity."
+  />
+
+  <section class="border-b border-[var(--color-border)] bg-[var(--color-bg)] py-12">
+    <div class="container-page">
+      <DesignPreviewControls client:load />
+
+      <div class="mt-12 grid gap-8 border-t border-[var(--color-border)] pt-10 lg:grid-cols-2">
+        <div>
+          <h2 class="text-lg font-semibold text-[var(--color-text)]">
+            Jump to Isolated Components
+          </h2>
+          <ul class="mt-4 flex flex-wrap gap-2">
+            {COMPONENT_INDEX.map((item) => (
+              <li>
+                <a href={`#${item.id}`} class="btn-secondary !px-3 !py-1.5 !text-xs !min-h-[34px]">
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-lg font-semibold text-[var(--color-text)]">
+            All 20 Implemented Public Routes
+          </h2>
+          <ul class="mt-4 grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm sm:grid-cols-3">
+            {ALL_PUBLIC_ROUTES.map((route) => (
+              <li>
+                <a
+                  href={route}
+                  class="font-mono text-xs text-[var(--color-accent)] underline-offset-4 hover:underline"
+                >
+                  {route}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divide-y-8 divide-[var(--color-surface-subtle)]">
+    <div id="cmp-hero">
+      <div class="bg-[var(--color-surface-subtle)] px-6 py-2 text-xs font-mono text-[var(--color-text-subtle)]">
+        Component: Hero.astro &middot; variant={HERO_SECTION.variant}
+      </div>
+      <Hero section={HERO_SECTION} metrics={VERIFIED_METRICS} />
+    </div>
+
+    <div id="cmp-about">
+      <div class="bg-[var(--color-surface-subtle)] px-6 py-2 text-xs font-mono text-[var(--color-text-subtle)]">
+        Component: About.astro &middot; variant={ABOUT_SECTION.variant}
+      </div>
+      <About section={ABOUT_SECTION} />
+    </div>
+
+    <div id="cmp-expertise">
+      <div class="bg-[var(--color-surface-subtle)] px-6 py-2 text-xs font-mono text-[var(--color-text-subtle)]">
+        Component: Expertise.astro &middot; variant={EXPERTISE_SECTION.variant}
+      </div>
+      <Expertise section={EXPERTISE_SECTION} />
+    </div>
+
+    <div id="cmp-services">
+      <div class="bg-[var(--color-surface-subtle)] px-6 py-2 text-xs font-mono text-[var(--color-text-subtle)]">
+        Component: Services.astro &middot; variant={SERVICES_SECTION.variant}
+      </div>
+      <Services section={SERVICES_SECTION} />
+    </div>
+
+    <div id="cmp-training">
+      <div class="bg-[var(--color-surface-subtle)] px-6 py-2 text-xs font-mono text-[var(--color-text-subtle)]">
+        Component: Training.astro &middot; variant={TRAINING_SECTION.variant}
+      </div>
+      <Training section={TRAINING_SECTION} />
+    </div>
+
+    <div id="cmp-tracking">
+      <div class="bg-[var(--color-surface-subtle)] px-6 py-2 text-xs font-mono text-[var(--color-text-subtle)]">
+        Component: TrackingMeasurement.astro &middot; variant={TRACKING_SECTION.variant}
+      </div>
+      <TrackingMeasurement section={TRACKING_SECTION} />
+    </div>
+
+    <div id="cmp-case-studies">
+      <div class="bg-[var(--color-surface-subtle)] px-6 py-2 text-xs font-mono text-[var(--color-text-subtle)]">
+        Component: CaseStudies.astro &middot; variant={CASE_STUDIES_SECTION.variant}
+      </div>
+      <CaseStudies section={CASE_STUDIES_SECTION} />
+    </div>
+
+    <div id="cmp-testimonials">
+      <div class="bg-[var(--color-surface-subtle)] px-6 py-2 text-xs font-mono text-[var(--color-text-subtle)]">
+        Component: Testimonials.astro &middot; variant={TESTIMONIALS_SECTION.variant}
+      </div>
+      <Testimonials section={TESTIMONIALS_SECTION} />
+    </div>
+
+    <div id="cmp-blog">
+      <div class="bg-[var(--color-surface-subtle)] px-6 py-2 text-xs font-mono text-[var(--color-text-subtle)]">
+        Component: BlogPreviews.astro &middot; variant={BLOG_PREVIEWS_SECTION.variant}
+      </div>
+      <BlogPreviews section={BLOG_PREVIEWS_SECTION} />
+    </div>
+
+    <div id="cmp-cta">
+      <div class="bg-[var(--color-surface-subtle)] px-6 py-2 text-xs font-mono text-[var(--color-text-subtle)]">
+        Component: CTA.astro &middot; variant={CTA_SECTION.variant}
+      </div>
+      <CTA section={CTA_SECTION} />
+    </div>
+
+    <div id="cmp-contact-form" class="bg-[var(--color-bg)] py-12">
+      <div class="container-page max-w-2xl">
+        <p class="mb-3 font-mono text-xs text-[var(--color-text-subtle)]">
+          Component: ContactForm.astro
+        </p>
+        <ContactForm />
+      </div>
+    </div>
+  </div>
+</PublicLayout>

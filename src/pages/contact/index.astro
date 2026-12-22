@@ -1,0 +1,53 @@
+---
+import PublicLayout from '@layouts/PublicLayout.astro';
+import PageHeader from '@components/shared/PageHeader.astro';
+import ContactForm from '@components/public/ContactForm.astro';
+import PlaceholderNotice from '@components/shared/PlaceholderNotice.astro';
+---
+
+<PublicLayout
+  title="Contact"
+  description="Get in touch with Ashish Mishra for performance marketing consulting, advanced tracking setups, or digital marketing training."
+>
+  <PageHeader
+    kicker="Contact"
+    title="Start a conversation."
+    description="Enquiries for Google Ads, Meta Ads, advanced tracking, consulting, and individual or corporate training."
+  />
+
+  <section class="bg-[var(--color-bg)] py-16">
+    <div class="container-page grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <ContactForm />
+      </div>
+
+      <aside class="space-y-6 lg:col-span-5">
+        <div class="surface-card p-6 sm:p-8">
+          <h2 class="text-lg font-semibold text-[var(--color-text)]">Direct Contact Details</h2>
+          <dl class="mt-4 space-y-3 text-sm">
+            <div>
+              <dt class="text-[var(--color-text-subtle)]">Email</dt>
+              <dd class="mt-0.5 font-medium text-[var(--color-text)]">
+                [Placeholder] Add verified business email
+              </dd>
+            </div>
+            <div>
+              <dt class="text-[var(--color-text-subtle)]">Location &amp; Mode</dt>
+              <dd class="mt-0.5 font-medium text-[var(--color-text)]">
+                [Placeholder] City / Remote online &amp; offline availability
+              </dd>
+            </div>
+            <div>
+              <dt class="text-[var(--color-text-subtle)]">Response Window</dt>
+              <dd class="mt-0.5 font-medium text-[var(--color-text)]">
+                [Placeholder] Set expected response time
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <PlaceholderNotice text="Phase 3/5 note: live submissions, duplicate prevention, Turnstile verification, Resend email notifications, and Thank You Page redirects are scheduled for Phases 3 and 5." />
+      </aside>
+    </div>
+  </section>
+</PublicLayout>

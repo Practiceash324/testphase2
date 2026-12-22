@@ -1,0 +1,62 @@
+PHASE 4 — CENTRALIZED ADMIN DASHBOARD AND SECURITY
+Continue from the existing approved project.
+Build the centralized dashboard under /admin/.
+1. Dashboard modules
+Implement:
+* Overview.
+* Forms and leads.
+* Blog management.
+* Comment moderation.
+* Page management.
+* Content management.
+* Media library.
+* SEO.
+* Navigation.
+* Newsletter.
+* Analytics foundation.
+* Marketing and tracking settings.
+* Tools management.
+* Team management.
+* Integrations.
+* Security center.
+* Website settings.
+Reserve future academy management without implementing the LMS.
+2. Authentication
+Use a maintained authentication solution compatible with the chosen deployment architecture.
+Implement:
+* Secure password hashing.
+* Server-managed sessions.
+* HTTP-only, Secure, SameSite cookies.
+* Session expiration and revocation.
+* Password reset.
+* Two-factor authentication support.
+* Login rate limiting.
+Do not implement custom cryptography.
+3. RBAC
+Roles:
+* Owner.
+* Admin.
+* Editor.
+* Lead Manager.
+* Moderator.
+* Analyst.
+Implement server-side authorization for every protected operation.
+4. Team management
+Support invitations, role assignments, permission changes, account activation/deactivation, and session revocation.
+5. Security center
+Provide account status, login history, active sessions where supported, audit logs, and security configuration.
+Do not log secrets or passwords.
+6. Admin interface
+Implement responsive navigation, sidebar, account menu, breadcrumbs, filters, search, pagination, loading states, empty states, and error states.
+7. Authorization testing
+Test direct API access using different roles.
+Verify unauthorized operations fail on the server.
+8. Security configuration
+Document any manual environment configuration required.
+Do not request Cloudflare, GitHub, Hostinger, or other account access.
+9. Git workflow
+Preserve all source code and configuration for the existing Git-connected Cloudflare workflow.
+Do not push or deploy.
+10. Completion report
+Provide implemented modules, authentication details, permission matrix, security tests, build results, limitations, and updated project ZIP where appropriate.
+Stop after Phase 4 and wait for approval.

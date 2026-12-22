@@ -2,35 +2,51 @@
   "name": "ashish-mishra-platform",
   "private": true,
   "version": "0.1.0",
+  "description": "Personal-brand platform foundation for Ashish Mishra built with Astro, React, Tailwind CSS, and Cloudflare Workers.",
   "type": "module",
-  "engines": {
-    "node": ">=22.12.0"
-  },
   "scripts": {
-    "dev": "astro dev",
+    "dev": "ASTRO_NODE_DEV=1 astro dev --force",
+    "dev:cf": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "typecheck": "astro check && tsc --noEmit",
+    "lint": "astro check",
     "test": "vitest run",
-    "verify": "npm run check && npm test && npm run build"
+    "cf-typegen": "wrangler types",
+    "clean": "rm -rf dist .astro"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.4.11",
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/cloudflare": "14.4.11",
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/mdx": "^8.2.1",
     "@astrojs/react": "^7.1.11",
-    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
-    "@fontsource-variable/source-sans-3": "^5.3.2",
-    "@tailwindcss/vite": "^4.3.5",
+    "@astrojs/sitemap": "^3.7.8",
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@google/genai": "^2.4.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-react": "^6.1.1",
     "astro": "^7.5.3",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "tailwindcss": "^4.3.5"
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "lucide-react": "^0.546.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "vite": "^8.3.0",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.176.2",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "typescript": "^6",
-    "vitest": "^5",
-    "wrangler": "^4"
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.4.21",
+    "esbuild": "^0.25.0",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "6.0.3",
+    "@types/express": "^4.17.21"
   }
 }

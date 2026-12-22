@@ -1,0 +1,105 @@
+﻿PHASE 1 — PROJECT FOUNDATION AND TECHNICAL SETUP
+Continue from the approved Master Prompt.
+Build the project foundation only.
+Do not implement the complete website or business features yet.
+1. Initial project audit
+If an existing project is available, inspect its structure and preserve working code.
+If starting fresh, create the project using the approved technology stack.
+Before installing packages, verify compatible current versions.
+2. Establish project architecture
+Set up:
+* Astro.
+* TypeScript.
+* React integration where needed.
+* Tailwind CSS.
+* Cloudflare-compatible SSR architecture.
+* Appropriate package scripts.
+Create a practical folder structure for:
+* Public components.
+* Admin components.
+* Shared components.
+* Layouts.
+* Pages.
+* Features.
+* Configuration.
+* Content.
+* Styles.
+* Database.
+* Integrations.
+* Security.
+* Tests.
+* Documentation.
+Follow actual Astro conventions rather than creating unnecessary abstractions.
+3. Design-system foundation
+Prepare:
+* Global CSS.
+* CSS variables.
+* Typography tokens.
+* Spacing tokens.
+* Border and radius tokens.
+* Shadow tokens.
+* Responsive breakpoints.
+* Animation tokens.
+Do not finalize the visual identity without user approval.
+4. Configuration
+Prepare:
+* Astro configuration.
+* TypeScript configuration.
+* Tailwind configuration appropriate to the installed version.
+* Cloudflare configuration.
+* .gitignore.
+* .env.example.
+* README.
+* Appropriate package scripts.
+Do not include actual secrets.
+5. Git compatibility
+Prepare the project for the user's manual Git workflow.
+Ensure:
+* The project can be initialized and managed in Git.
+* Generated files are appropriately excluded.
+* Secrets and local environment files are excluded.
+* Lockfiles are included where appropriate.
+* Source files are complete.
+* Build configuration is version controlled.
+Do not create an alternative deployment mechanism.
+6. Cloudflare build preparation
+Prepare the configuration required for the intended Cloudflare deployment architecture.
+Identify:
+* Build command.
+* Output/deployment target.
+* Required adapter.
+* Compatibility requirements.
+* Environment variables.
+* Manual Cloudflare settings.
+Do not deploy.
+Do not request access to Cloudflare or GitHub.
+7. Local verification
+Provide exact commands for:
+* Dependency installation.
+* Local development.
+* Production build.
+* Type checking.
+* Relevant tests.
+Run the available checks and report actual results.
+Fix errors caused by the implementation before declaring the phase complete.
+8. Documentation
+Provide a README explaining:
+* Project structure.
+* Local setup.
+* Development commands.
+* Build commands.
+* Environment configuration.
+* Git workflow.
+* Cloudflare deployment preparation.
+9. Deliverables
+Provide:
+* Complete project files.
+* Updated folder structure.
+* Configuration.
+* README.
+* ZIP package where supported.
+10. Completion report
+Report all files, dependencies, tests, build results, known limitations, and manual actions.
+Do not request external account access, credentials, or permissions.
+Do not push code to GitHub or deploy to Cloudflare.
+Stop after Phase 1 and wait for user approval.

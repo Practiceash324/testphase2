@@ -1,0 +1,64 @@
+PHASE 6 — ANALYTICS AND ADVANCED TRACKING
+Continue from the approved project.
+1. Integrations
+Prepare and implement:
+* Google Tag Manager.
+* GA4.
+* Google Ads conversion tracking.
+* Meta Pixel.
+* Future server-side tracking.
+2. Event architecture
+Create consistent event names and parameters for:
+* Page views.
+* CTA clicks.
+* Contact interactions.
+* Consultation requests.
+* Training enquiries.
+* Form submissions.
+* Newsletter subscriptions.
+* Relevant tool interactions.
+Avoid duplicate events and inconsistent naming.
+3. Form conversion events
+Only fire conversion events after successful database storage.
+Prevent refresh-based duplicate events.
+Do not send sensitive form information to advertising or analytics platforms.
+4. Attribution
+Capture appropriate:
+* UTM source.
+* UTM medium.
+* UTM campaign.
+* UTM content.
+* UTM term.
+* Landing page.
+* Referrer where appropriate.
+Store relevant attribution with leads in D1.
+5. Consent
+Implement consent-aware tracking.
+Respect consent choices and prevent non-essential tracking from activating prematurely.
+6. Admin analytics
+Prepare reporting for:
+* Traffic.
+* Traffic sources.
+* Landing pages.
+* Popular content.
+* CTA interactions.
+* Form conversions.
+* Enquiry trends.
+Use secure server-side GA4 reporting integration where required.
+7. Server-side readiness
+Document future architecture for:
+* Meta Conversions API.
+* Google Ads enhanced/offline conversions.
+* Event deduplication.
+* Server-side event delivery.
+Do not claim a future integration is operational unless implemented and tested.
+8. Verification
+Test events, consent, attribution, deduplication, form success conditions, and available reporting.
+Document external configuration that the user must perform manually.
+9. Git and Cloudflare compatibility
+Ensure the implementation is included in the normal source-code build.
+Keep secrets out of Git.
+Do not push or deploy.
+10. Completion report
+Provide event specifications, integration details, tests, build results, configuration instructions, and limitations.
+Stop after Phase 6 and wait for approval.

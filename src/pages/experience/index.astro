@@ -1,0 +1,59 @@
+---
+import PublicLayout from '@layouts/PublicLayout.astro';
+import PageHeader from '@components/shared/PageHeader.astro';
+import PlaceholderNotice from '@components/shared/PlaceholderNotice.astro';
+import CTA from '@components/public/CTA.astro';
+import { CTA_SECTION } from '../../data/public-content';
+---
+
+<PublicLayout
+  title="Experience"
+  description="Verified professional experience of Ashish Mishra: 4+ years at NDMIT training 5,000+ learners and consulting in performance marketing and advanced tracking."
+>
+  <PageHeader
+    kicker="Experience"
+    title="Experience built across live training cohorts and consulting."
+    description="Summary of verified background at NDMIT alongside structured editable slots for additional roles or verified certifications."
+  />
+
+  <section class="border-b border-[var(--color-border)] bg-[var(--color-bg)] py-16">
+    <div class="container-page max-w-4xl space-y-8">
+      <article class="surface-card p-6 sm:p-8">
+        <p class="text-xs font-medium text-[var(--color-text-subtle)]">
+          Verified Experience &middot; 4+ Years
+        </p>
+        <h2 class="mt-2 text-2xl font-bold text-[var(--color-text)]">
+          Digital Marketing Trainer &amp; Practitioner — NDMIT
+        </h2>
+        <p class="mt-3 text-sm text-[var(--color-text-muted)]">
+          Trained 5,000+ learners across online and offline environments in
+          practical digital marketing, performance advertising, analytics, and
+          advanced tracking workflows.
+        </p>
+        <ul class="mt-5 grid gap-2 border-t border-[var(--color-border)] pt-5 text-sm text-[var(--color-text)] sm:grid-cols-2">
+          <li>Google Ads &amp; Meta Ads execution</li>
+          <li>SEO, Content, Social &amp; Email Marketing</li>
+          <li>Website creation &amp; Search Console</li>
+          <li>GA4, GTM, CAPI &amp; Server-Side Tracking</li>
+        </ul>
+      </article>
+
+      <article class="surface-card p-6 sm:p-8">
+        <p class="text-xs font-medium text-[var(--color-text-subtle)]">
+          Editable Placeholder &middot; Consulting &amp; Advisory
+        </p>
+        <h2 class="mt-2 text-xl font-semibold text-[var(--color-text)]">
+          [Placeholder] Independent Consulting &amp; Corporate Workshops
+        </h2>
+        <p class="mt-2 text-sm text-[var(--color-text-muted)]">
+          Add exact start dates, workshop organizations (with written approval),
+          and verified engagement summaries here.
+        </p>
+      </article>
+
+      <PlaceholderNotice text="Certifications & recognitions slot — only add verified credentials with official issuer names and issue years. Zero unverified badges are listed." />
+    </div>
+  </section>
+
+  <CTA section={CTA_SECTION} />
+</PublicLayout>

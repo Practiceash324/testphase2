@@ -1,0 +1,27 @@
+---
+import PublicLayout from '@layouts/PublicLayout.astro';
+import PageHeader from '@components/shared/PageHeader.astro';
+import CaseStudies from '@components/public/CaseStudies.astro';
+import Testimonials from '@components/public/Testimonials.astro';
+import CTA from '@components/public/CTA.astro';
+import {
+  CASE_STUDIES_SECTION,
+  CTA_SECTION,
+  TESTIMONIALS_SECTION,
+} from '../../data/public-content';
+---
+
+<PublicLayout
+  title="Case Studies"
+  description="Structured case-study templates awaiting verified, client-approved project briefs and metrics."
+>
+  <PageHeader
+    kicker="Case Studies"
+    title="Case studies published only when verified."
+    description="No invented client names, revenue numbers, or results appear on this site. Approved engagements will populate these structured templates in Phase 5."
+  />
+
+  <CaseStudies section={CASE_STUDIES_SECTION} />
+  <Testimonials section={TESTIMONIALS_SECTION} />
+  <CTA section={CTA_SECTION} />
+</PublicLayout>

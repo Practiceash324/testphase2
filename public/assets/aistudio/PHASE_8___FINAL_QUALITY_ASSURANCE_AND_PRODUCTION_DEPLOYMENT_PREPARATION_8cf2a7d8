@@ -1,0 +1,147 @@
+﻿PHASE 8 — FINAL QUALITY ASSURANCE AND PRODUCTION DEPLOYMENT PREPARATION
+Continue from the existing approved project.
+The user will manually manage Git and Cloudflare deployment.
+Do not deploy anything on the user's behalf.
+1. Complete project audit
+Inspect:
+* Frontend.
+* Backend.
+* Database.
+* Admin.
+* Authentication.
+* Permissions.
+* Forms.
+* Thank You Pages.
+* Blog.
+* Media.
+* SEO.
+* Analytics.
+* Tracking.
+* Tools.
+* Integrations.
+Identify incomplete, duplicated, or unnecessary code.
+Preserve working modules.
+2. Functional QA
+Test:
+* Public routes.
+* Navigation.
+* Forms.
+* Validation.
+* Database storage.
+* Email failure handling.
+* Thank You Pages.
+* Admin login.
+* Session management.
+* RBAC.
+* Content editing.
+* Section locking.
+* Media uploads.
+* Blog management.
+* SEO settings.
+* Analytics events.
+* Marketing tools.
+3. Security audit
+Review:
+* Authentication.
+* Session cookies.
+* Session revocation.
+* Password handling.
+* RBAC.
+* API authorization.
+* CSRF.
+* XSS.
+* SQL injection.
+* Rate limiting.
+* File upload security.
+* Secrets.
+* Security headers.
+* Audit logs.
+* Personal data exposure.
+Clearly report unresolved issues.
+4. Performance audit
+Review:
+* Page speed.
+* Core Web Vitals.
+* JavaScript.
+* Images.
+* Fonts.
+* Caching.
+* Database queries.
+* Responsive design.
+* Animation performance.
+5. SEO and accessibility audit
+Review:
+* Metadata.
+* Canonicals.
+* Sitemap.
+* Robots.
+* Structured data.
+* Open Graph.
+* Heading structure.
+* Image alt text.
+* Internal links.
+* Broken links.
+* Keyboard navigation.
+* Contrast.
+* Reduced-motion support.
+6. Git repository readiness
+Verify:
+* Complete source files.
+* Appropriate .gitignore.
+* Lockfile consistency.
+* No committed secrets.
+* No unnecessary generated files.
+* Database migrations included.
+* Required configuration included.
+* README updated.
+* Build commands documented.
+7. Cloudflare deployment readiness
+Prepare instructions for the user's existing Git-connected Cloudflare workflow.
+Document:
+* Required build command.
+* Deployment output configuration.
+* Runtime compatibility requirements.
+* Environment variables.
+* D1 database binding and migration procedure.
+* R2 binding and setup.
+* Turnstile configuration.
+* Email integration settings.
+* Domain and environment configuration.
+* Post-deployment verification.
+Do not assume all production settings are automatically configured just because Git is connected.
+Explain any manual configuration the user must perform in Cloudflare.
+8. Git workflow documentation
+Provide clear instructions for:
+1. Opening the updated project in VS Code.
+2. Reviewing changes.
+3. Running local checks.
+4. Committing changes.
+5. Pushing changes to the user's Git repository.
+6. Checking the Cloudflare build/deployment result.
+7. Troubleshooting a failed build.
+Use commands appropriate to the actual repository state.
+Do not assume the user always needs to initialize a new repository. Explain the correct path for an existing repository.
+9. Final deliverables
+Provide:
+* Complete project source.
+* Updated ZIP where appropriate.
+* README.
+* Installation guide.
+* Local development guide.
+* Environment-variable documentation.
+* Database migration guide.
+* Git workflow guide.
+* Cloudflare deployment guide.
+* Security checklist.
+* Post-deployment verification checklist.
+* Known limitations.
+10. Final report
+Classify every important feature:
+* Implemented and tested.
+* Implemented but requires manual configuration.
+* Partially implemented.
+* Not implemented.
+* Future development.
+Never fabricate test results.
+Never claim external deployment or account-side operations were completed.
+Stop after final QA and wait for the user's instructions.

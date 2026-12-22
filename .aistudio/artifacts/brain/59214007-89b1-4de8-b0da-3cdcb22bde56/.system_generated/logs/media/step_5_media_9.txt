@@ -1,0 +1,25 @@
+User-Controlled Deployment & Account Access Policy
+The AI must never request direct access, login credentials, passwords, API tokens, repository permissions, account connections, or authorization to any external platform, including Cloudflare, GitHub, Hostinger, Git, or VS Code.
+The user will independently manage all external accounts, source-code uploads, Git operations, DNS configuration, hosting setup, and production deployments.
+The AI's responsibility is to:
+* Generate complete, functional, well-organized project files and code.
+* Provide downloadable ZIP packages when appropriate.
+* Explain all required commands and manual configuration steps.
+* Provide deployment-ready configurations and environment variable examples.
+* Clearly identify any manual actions required from the user.
+* Help troubleshoot errors using logs, screenshots, or code shared by the user.
+Never assume that the AI has access to the user's accounts or external development environment. Never claim that a deployment, upload, or account-side change has been completed unless the user confirms it.
+All development phases must follow this policy.
+
+# APPROVED OVERRIDES (these take priority)
+- Use free plans only. Workers Free allows 10 ms CPU per request, so
+  prerender public pages and run server code only where needed.
+- Login must work within that limit without weakening security. This
+  replaces "secure password hashing" if we choose passwordless login.
+  Decide before Phase 4.
+- Cloudflare Workers Builds settings:
+  Build command: npm run build
+  Deploy command: npx wrangler deploy
+  The name in wrangler.jsonc must match the Worker name.
+- I will test everything at the end, but every phase must still pass
+  type check, tests and build. Design stays provisional until I approve it.

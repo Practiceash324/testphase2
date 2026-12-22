@@ -1,0 +1,38 @@
+---
+import PublicLayout from '@layouts/PublicLayout.astro';
+import PageHeader from '@components/shared/PageHeader.astro';
+import PlaceholderNotice from '@components/shared/PlaceholderNotice.astro';
+import { LEGAL_PLACEHOLDER_NOTICE } from '../../data/public-content';
+---
+
+<PublicLayout
+  title="Privacy Policy"
+  description="Provisional privacy policy outlining data handling, forms, cookies, and consent-aware analytics for the Ashish Mishra platform."
+>
+  <PageHeader
+    kicker="Legal · Privacy Policy"
+    title="Privacy Policy"
+    description="Provisional outline covering enquiry records, consent-aware analytics, and contact rights."
+  />
+
+  <section class="bg-[var(--color-bg)] py-14">
+    <div class="container-page max-w-[var(--container-narrow)] space-y-8 text-sm text-[var(--color-text-muted)]">
+      <PlaceholderNotice text={LEGAL_PLACEHOLDER_NOTICE} />
+
+      <div class="space-y-2">
+        <h2 class="text-lg font-semibold text-[var(--color-text)]">1. Information Collected</h2>
+        <p>When live forms are activated in Phase 3/5, enquiry details submitted by visitors (such as name, email, and message) and basic campaign attribution parameters (UTM tags, landing page) will be stored securely in Cloudflare D1 solely to respond to the request.</p>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="text-lg font-semibold text-[var(--color-text)]">2. Analytics &amp; Consent</h2>
+        <p>Optional analytics and advertising tags (GTM, GA4, Google Ads, Meta Pixel) introduced in Phase 6 will remain gated behind user consent preferences. Personal enquiry details are never sent to advertising or analytics platforms.</p>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="text-lg font-semibold text-[var(--color-text)]">3. Data Retention &amp; Deletion Requests</h2>
+        <p>Replace this paragraph with your finalized retention period, governing law, and verified contact email for data access or deletion requests.</p>
+      </div>
+    </div>
+  </section>
+</PublicLayout>

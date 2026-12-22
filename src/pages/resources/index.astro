@@ -1,0 +1,47 @@
+---
+import PublicLayout from '@layouts/PublicLayout.astro';
+import PageHeader from '@components/shared/PageHeader.astro';
+import PlaceholderNotice from '@components/shared/PlaceholderNotice.astro';
+import CTA from '@components/public/CTA.astro';
+import NewsletterForm from '@components/public/NewsletterForm.astro';
+import { CTA_SECTION } from '../../data/public-content';
+
+const resourceCategories = [
+  { title: 'Tracking & QA Checklists', desc: 'GA4, GTM, Google Ads conversions, and Meta Pixel/CAPI launch verification templates.' },
+  { title: 'Paid Media Audit Templates', desc: 'Structured worksheets for reviewing Search, Performance Max, and Meta ad account health.' },
+  { title: 'Learner Study Guides', desc: 'Foundational reference notes covering SEO, content, social, email, and landing-page clarity.' },
+];
+---
+
+<PublicLayout
+  title="Resources"
+  description="Educational checklists, tracking templates, and study guides for digital marketers and learners."
+>
+  <PageHeader
+    kicker="Resources"
+    title="Checklists, templates, and educational references."
+    description="Curated downloadable resources will be stored and managed securely via Cloudflare R2 and the Phase 5 media library."
+  />
+
+  <section class="border-b border-[var(--color-border)] bg-[var(--color-bg)] py-16">
+    <div class="container-page space-y-8">
+      <PlaceholderNotice text="Downloadable files will connect once Cloudflare R2 storage is bound in your Cloudflare environment. Free calculators are live now on /tools/." />
+
+      <div class="grid gap-6 md:grid-cols-3">
+        {resourceCategories.map((cat) => (
+          <article class="surface-card p-6">
+            <h2 class="text-lg font-semibold text-[var(--color-text)]">{cat.title}</h2>
+            <p class="mt-2 text-sm text-[var(--color-text-muted)]">{cat.desc}</p>
+            <p class="mt-4 text-xs text-[var(--color-text-subtle)]">Resource slot &middot; Pending R2 upload</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="max-w-3xl pt-4">
+        <NewsletterForm sourcePage="/resources/" />
+      </div>
+    </div>
+  </section>
+
+  <CTA section={CTA_SECTION} />
+</PublicLayout>
